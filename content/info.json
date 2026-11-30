@@ -3,6 +3,8 @@
 
   "name": "Lolita Bakery",
   "email": "freshfromlolita@gmail.com",
+  "phone": "(762) 384-8078",
+  "phoneLink": "+17623848078",
   "address": {
     "street": "1275 Level Grove Rd, Ste 153",
     "city": "Cornelia",
@@ -16,14 +18,29 @@
   "_hoursHelp": "Leave \"hours\" empty [] to show 'Opening hours coming soon'. To publish hours, list one row per line you want shown, e.g. { \"days\": { \"en\": \"Monday – Friday\", \"es\": \"Lunes a viernes\" }, \"time\": { \"en\": \"6 am – 8:30 pm\", \"es\": \"6 am – 8:30 pm\" } }",
   "hours": [],
 
-  "_ordersHelp": "Shopping cart and pickup orders. Customers add items from any section, choose a pickup day and time, and the site opens an email to 'sendTo' with the order written out (no server needed; they pay at pickup). minDaysAhead = earliest pickup day per section (0 = today, 1 = tomorrow); the strictest section in the cart wins. maxPerItem = most of one item per order. earliestPickup / latestPickup = pickup time window (24-hour clock); match them to the confirmed opening hours. Set enabled to false to hide all ordering.",
+  "_ordersHelp": [
+    "Shopping cart and orders. Customers add items, choose pickup or delivery, a day and a time, and leave a phone number or email. The site then opens an email to 'sendTo' with the order written out.",
+    "timeZone: the shop's time zone. 'Today', the cutoff and same-day times all use it, wherever the customer is.",
+    "nextDayCutoff: bakery orders for TOMORROW must be placed before this time today (24-hour clock). After it, the earliest bakery day is the day after tomorrow.",
+    "sameDay: bakery items on the 'Available today' list can be ordered for today. The list comes from 'today.sheetCsv' (a Google Sheet published as CSV) or, if that's empty, from content/today.json. Coffee and clothing can always be ordered for today.",
+    "sameDayLeadMinutes: how much notice a same-day order needs.",
+    "delivery: enabled shows the Pickup / Delivery choice. 'fees' is the price list shown to customers (leave [] to say 'we confirm the fee when we reply'). Example row: { \"en\": \"Up to 5 miles\", \"es\": \"Hasta 5 millas\", \"fee\": 5 }. 'maxMiles' is shown if set.",
+    "payment.mode: 'atPickup' = customers pay at the shop or on delivery (no payment online). 'external' = every order button sends customers to payment.url (the online ordering page of Lolita's register system, e.g. Square Online or Clover) and the site's own cart is hidden.",
+    "maxPerItem = most of one item per order. earliestPickup / latestPickup = order time window. Match them to the confirmed opening hours. Set enabled to false to hide all ordering."
+  ],
   "orders": {
     "enabled": true,
     "sendTo": "freshfromlolita@gmail.com",
+    "timeZone": "America/New_York",
+    "nextDayCutoff": "10:00",
     "minDaysAhead": { "bakery": 1, "coffee": 0, "clothing": 0 },
+    "sameDayLeadMinutes": 30,
     "maxDaysAhead": 60,
     "maxPerItem": 60,
     "earliestPickup": "06:00",
-    "latestPickup": "20:00"
+    "latestPickup": "20:00",
+    "today": { "sheetCsv": "", "requireDate": true },
+    "delivery": { "enabled": true, "maxMiles": null, "fees": [] },
+    "payment": { "mode": "atPickup", "url": "", "label": { "en": "Order and pay online", "es": "Ordena y paga en línea" } }
   }
 }

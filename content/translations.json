@@ -6,8 +6,8 @@
       "es": "Lolita Bakery · Panadería, café y ropa mexicana en Cornelia, GA"
     },
     "description": {
-      "en": "Pan dulce baked fresh every day from Grandma's recipes, café de olla and horchata lattes, and traditional Mexican clothing. 1275 Level Grove Rd, Cornelia, GA.",
-      "es": "Pan dulce horneado cada día con las recetas de la abuela, café de olla, lattes de horchata y ropa tradicional mexicana. 1275 Level Grove Rd, Cornelia, GA."
+      "en": "Pan dulce baked fresh every day from Grandma's recipes, tres leches cakes, tamales, café con leche and traditional Mexican clothing. Order for pickup or delivery. 1275 Level Grove Rd, Cornelia, GA.",
+      "es": "Pan dulce horneado cada día con las recetas de la abuela, pasteles de tres leches, tamales, café con leche y ropa mexicana tradicional. Ordena para recoger o a domicilio. 1275 Level Grove Rd, Cornelia, GA."
     }
   },
   "a11y": {
@@ -90,6 +90,10 @@
     "pauseVideo": {
       "en": "Pause video",
       "es": "Pausar video"
+    },
+    "call": {
+      "en": "Call us",
+      "es": "Llámanos"
     }
   },
   "hero": {
@@ -110,8 +114,8 @@
       "es": "Recetas de la abuela, horneadas cada día. Panadería, café y tienda de ropa bajo un mismo techo."
     },
     "preorder": {
-      "en": "Pre-order pan dulce",
-      "es": "Encarga tu pan"
+      "en": "Order for pickup or delivery",
+      "es": "Ordena para recoger o a domicilio"
     },
     "doorsLabel": {
       "en": "Step inside",
@@ -122,8 +126,8 @@
       "es": "Pan dulce y pasteles"
     },
     "coffeeSub": {
-      "en": "Café de olla and lattes",
-      "es": "Café de olla y lattes"
+      "en": "Café con leche and aguas frescas",
+      "es": "Café con leche y aguas frescas"
     },
     "clothingSub": {
       "en": "Embroidered blouses and dresses",
@@ -140,8 +144,8 @@
       "es": "Pan dulce recién salido del horno"
     },
     "text": {
-      "en": "Conchas, cuernos, orejas and more, baked fresh every day from Grandma's recipes. Pick your favorites from the case, or pre-order a box and we'll have it ready.",
-      "es": "Conchas, cuernos, orejas y mucho más, horneados cada día con las recetas de la abuela. Escoge tus favoritos en la vitrina o encarga una caja y te la tenemos lista."
+      "en": "Conchas, empanadas, cinnamon rolls, bolillos and more, baked fresh every day from Grandma's recipes. Pick your favorites from the case, or order ahead for pickup or delivery.",
+      "es": "Conchas, empanadas, roles de canela, bolillos y mucho más, horneados cada día con las recetas de la abuela. Escoge tus favoritos en la vitrina o encarga para recoger o a domicilio."
     },
     "menuTitle": {
       "en": "Bakery menu",
@@ -152,8 +156,8 @@
       "es": "De nuestra vitrina"
     },
     "preorderHint": {
-      "en": "Pre-order for pickup: tap + on any item, then open your cart to choose a pickup day.",
-      "es": "Encarga para recoger: toca + en cualquier pan y abre tu carrito para elegir el día."
+      "en": "Order ahead: tap + on any item, then open your cart to choose pickup or delivery and a day.",
+      "es": "Encarga con tiempo: toca + en cualquier pan y abre tu carrito para elegir recoger o a domicilio y el día."
     },
     "videoLabel": {
       "en": "Walking into Lolita Bakery, past the pastry cases",
@@ -170,12 +174,12 @@
       "es": "Pasteles para cada celebración"
     },
     "text": {
-      "en": "Birthday and baptism cakes, cinnamon roll towers, tuxedo conchas and whole dessert tables. Tell us the date, the size and the flavor, and we'll bake it for your party.",
-      "es": "Pasteles de cumpleaños y de bautizo, torres de roles de canela, conchas de esmoquin y mesas de postres completas. Dinos la fecha, el tamaño y el sabor, y lo horneamos para tu fiesta."
+      "en": "Tres leches cakes from 4 to 14 inches, birthday and baptism cakes, cinnamon roll towers, tuxedo conchas and whole dessert tables. Order ahead and tell us the date, the size and the flavor.",
+      "es": "Pasteles de tres leches de 4 a 14 pulgadas, pasteles de cumpleaños y de bautizo, torres de roles de canela, conchas de esmoquin y mesas de postres completas. Encárgalo con tiempo y dinos la fecha, el tamaño y el sabor."
     },
     "order": {
-      "en": "Order a cake",
-      "es": "Encarga un pastel"
+      "en": "See cakes and sizes",
+      "es": "Ver pasteles y tamaños"
     }
   },
   "gallery": {
@@ -214,12 +218,12 @@
       "es": "Café"
     },
     "title": {
-      "en": "Café de olla and something sweet",
-      "es": "Café de olla y algo dulce"
+      "en": "Cafecito and something sweet",
+      "es": "Un cafecito y algo dulce"
     },
     "text": {
-      "en": "Coffee simmered with cinnamon and piloncillo, horchata lattes and cold drinks to go with your pan dulce. Stay a while or take it to go.",
-      "es": "Café de olla con canela y piloncillo, lattes de horchata y bebidas frías para acompañar tu pan dulce. Quédate un rato o llévatelo."
+      "en": "Café con leche, our Lolita Chilled iced coffee, Abuelita hot chocolate, champurrado and aguas frescas to go with your pan dulce. Stay a while or take it to go.",
+      "es": "Café con leche, nuestro café helado Lolita Chilled, chocolate Abuelita, champurrado y aguas frescas para acompañar tu pan dulce. Quédate un rato o llévatelo."
     },
     "menuTitle": {
       "en": "Coffee menu",
@@ -248,8 +252,8 @@
       "es": "Ropa tradicional mexicana"
     },
     "text": {
-      "en": "Embroidered blouses, dresses, huipiles, rebozos and mercado bags for fiestas, folklórico and every day. Come in and try them on.",
-      "es": "Blusas bordadas, vestidos, huipiles, rebozos y bolsas de mercado para fiestas, folklórico y el día a día. Ven a probártelos."
+      "en": "Rebozos, embroidered blouses and dresses, fajas, men's shirts and mercado bags for fiestas, folklórico and every day. Come in and try them on.",
+      "es": "Rebozos, blusas y vestidos bordados, fajas, camisas de hombre y bolsas de mercado para fiestas, folklórico y el día a día. Ven a probártelos."
     },
     "catalogTitle": {
       "en": "In the shop now",
@@ -270,6 +274,10 @@
     "videoLabel": {
       "en": "The clothing wall at Lolita Bakery: embroidered blouses, dresses and bags",
       "es": "La pared de ropa en Lolita Bakery: blusas bordadas, vestidos y bolsas"
+    },
+    "priceAsk": {
+      "en": "Ask for price",
+      "es": "Pregunta el precio"
     }
   },
   "visit": {
@@ -312,6 +320,10 @@
     "videoLabel": {
       "en": "The Lolita Bakery storefront on Level Grove Road",
       "es": "La fachada de Lolita Bakery en Level Grove Road"
+    },
+    "phone": {
+      "en": "Phone",
+      "es": "Teléfono"
     }
   },
   "footer": {
@@ -342,6 +354,10 @@
     "instagram": {
       "en": "Lolita Bakery on Instagram",
       "es": "Lolita Bakery en Instagram"
+    },
+    "tagline": {
+      "en": "Rise to the taste!",
+      "es": "Rise to the taste!"
     }
   },
   "cart": {
@@ -414,12 +430,12 @@
       "es": "Agregado"
     },
     "title": {
-      "en": "Your order for pickup",
-      "es": "Tu pedido para recoger"
+      "en": "Your order",
+      "es": "Tu pedido"
     },
     "intro": {
-      "en": "Pick everything up at the shop and pay there. Choose your pickup day and leave your details: your email app opens with the order ready to send, and we reply to confirm.",
-      "es": "Recoges todo en la tienda y pagas ahí. Elige el día para recoger y deja tus datos: se abre tu correo con el pedido listo para enviar y te respondemos para confirmar."
+      "en": "Choose pickup or delivery and a day, and leave a phone number or email. Your email app opens with the order ready to send, and we reply to confirm. You pay when you pick up or when we deliver.",
+      "es": "Elige recoger o a domicilio y el día, y déjanos un teléfono o correo. Tu app de correo se abre con el pedido listo para enviar y te respondemos para confirmar. Pagas al recoger o cuando te lo entregamos."
     },
     "leadTime": {
       "en": "Bakery orders need at least one day's notice.",
@@ -470,16 +486,16 @@
       "es": "Teléfono"
     },
     "email": {
-      "en": "Email (optional)",
-      "es": "Correo (opcional)"
+      "en": "Email",
+      "es": "Correo"
     },
     "notes": {
       "en": "Notes (optional)",
       "es": "Notas (opcional)"
     },
     "notesHint": {
-      "en": "Flavors, colors, cake size, a message for the cake…",
-      "es": "Sabores, colores, tamaño del pastel, mensaje para el pastel…"
+      "en": "Anything we should know: flavors, a message for the cake, delivery instructions…",
+      "es": "Algo que debamos saber: sabores, mensaje para el pastel, indicaciones de entrega…"
     },
     "send": {
       "en": "Send order",
@@ -498,16 +514,16 @@
       "es": "Tu carrito está vacío."
     },
     "errDate": {
-      "en": "Choose a pickup day from {min} on.",
-      "es": "Elige un día para recoger a partir del {min}."
+      "en": "Choose a day from {min} on.",
+      "es": "Elige un día a partir del {min}."
     },
     "errTime": {
-      "en": "Choose a pickup time.",
-      "es": "Elige una hora para recoger."
+      "en": "Choose a time.",
+      "es": "Elige una hora."
     },
     "errTimePast": {
-      "en": "That's too soon for today. Choose a time at least 30 minutes from now.",
-      "es": "Es muy pronto para hoy. Elige una hora con al menos 30 minutos de margen."
+      "en": "That's too soon for today. Choose a time at least {n} minutes from now.",
+      "es": "Es muy pronto para hoy. Elige una hora con al menos {n} minutos de anticipación."
     },
     "errTimeRange": {
       "en": "Choose a time between {min} and {max}",
@@ -530,8 +546,8 @@
       "es": "Último paso: envía el correo"
     },
     "doneText": {
-      "en": "Your email app opened with the order written for you. Press send there and we'll reply to confirm your pickup.",
-      "es": "Se abrió tu correo con el pedido ya escrito. Presiona enviar y te respondemos para confirmar."
+      "en": "Your email app opened with the order written for you. Press send there and we'll reply to confirm your order.",
+      "es": "Tu app de correo se abrió con el pedido ya escrito. Presiona enviar y te responderemos para confirmar tu pedido."
     },
     "doneFallback": {
       "en": "Email didn't open? Copy the order and send it to {email}, or message us on Facebook.",
@@ -588,12 +604,140 @@
     "mailThanks": {
       "en": "Thank you!",
       "es": "¡Gracias!"
+    },
+    "cutoffBefore": {
+      "en": "Bakery orders for tomorrow close at {time} today.",
+      "es": "Los pedidos de panadería para mañana cierran hoy a las {time}."
+    },
+    "cutoffAfter": {
+      "en": "Bakery orders for tomorrow closed at {time} today, so the earliest day for bakery items is {date}.",
+      "es": "Los pedidos de panadería para mañana cerraron hoy a las {time}, así que el primer día para pan es el {date}."
+    },
+    "todayOk": {
+      "en": "Items in today's case can be ready today.",
+      "es": "Lo que está hoy en la vitrina puede estar listo hoy."
+    },
+    "fulfill": {
+      "en": "How do you want it?",
+      "es": "¿Cómo lo quieres?"
+    },
+    "pickup": {
+      "en": "Pickup",
+      "es": "Recoger"
+    },
+    "delivery": {
+      "en": "Delivery",
+      "es": "A domicilio"
+    },
+    "dateDelivery": {
+      "en": "Delivery day",
+      "es": "Día de entrega"
+    },
+    "timeDelivery": {
+      "en": "Delivery time",
+      "es": "Hora de entrega"
+    },
+    "address": {
+      "en": "Delivery address",
+      "es": "Dirección de entrega"
+    },
+    "addressHint": {
+      "en": "Street, city and ZIP",
+      "es": "Calle, ciudad y código postal"
+    },
+    "deliveryFeeNote": {
+      "en": "The delivery fee depends on the distance. We tell you the fee when we confirm your order.",
+      "es": "El costo de envío depende de la distancia. Te decimos cuánto es cuando confirmemos tu pedido."
+    },
+    "deliveryFees": {
+      "en": "Delivery fee:",
+      "es": "Costo de envío:"
+    },
+    "deliveryMax": {
+      "en": "We deliver up to {n} miles from the shop.",
+      "es": "Entregamos hasta {n} millas de la tienda."
+    },
+    "contactHint": {
+      "en": "Leave a phone number, an email or both. We use it to confirm your order and remind you before it's ready.",
+      "es": "Déjanos un teléfono, un correo o los dos. Los usamos para confirmar tu pedido y recordártelo antes de que esté listo."
+    },
+    "choose": {
+      "en": "Choose",
+      "es": "Elige"
+    },
+    "chooseOption": {
+      "en": "Choose one first",
+      "es": "Elige una opción primero"
+    },
+    "errContact": {
+      "en": "Add a phone number or an email so we can confirm your order.",
+      "es": "Agrega un teléfono o un correo para poder confirmar tu pedido."
+    },
+    "errAddress": {
+      "en": "Add the delivery address: street, city and ZIP.",
+      "es": "Agrega la dirección de entrega: calle, ciudad y código postal."
+    },
+    "errNotToday": {
+      "en": "Too soon for: {items}. The earliest day for that is {min}. Remove it from the cart to get the rest sooner.",
+      "es": "Muy pronto para: {items}. El primer día posible es el {min}. Si lo quitas del carrito, lo demás puede estar listo antes."
+    },
+    "mailHelloDelivery": {
+      "en": "Hello Lolita Bakery, I'd like to order for delivery:",
+      "es": "Hola Lolita Bakery, quiero hacer un pedido a domicilio:"
+    },
+    "mailDelivery": {
+      "en": "Delivery",
+      "es": "Entrega"
+    },
+    "mailAddress": {
+      "en": "Delivery address",
+      "es": "Dirección de entrega"
+    },
+    "mailDeliveryFee": {
+      "en": "delivery fee (to confirm)",
+      "es": "costo de envío (por confirmar)"
+    },
+    "mailPayDelivery": {
+      "en": "I'll pay on delivery.",
+      "es": "Pago al recibir el pedido."
+    },
+    "mailSubjectDelivery": {
+      "en": "Delivery order for {date}, {name}",
+      "es": "Pedido a domicilio para el {date}, {name}"
+    }
+  },
+  "menu": {
+    "jump": {
+      "en": "Jump to a category",
+      "es": "Ir a una categoría"
+    },
+    "choose": {
+      "en": "Jump to a category…",
+      "es": "Ir a una categoría…"
+    }
+  },
+  "today": {
+    "title": {
+      "en": "In the case today",
+      "es": "Hoy en la vitrina"
+    },
+    "note": {
+      "en": "Order these for pickup or delivery today. Everything else, order a day ahead.",
+      "es": "Estos los puedes pedir para hoy, para recoger o a domicilio. Lo demás, encárgalo con un día de anticipación."
+    },
+    "noteNoCart": {
+      "en": "Fresh in the case today.",
+      "es": "Recién hechos, hoy en la vitrina."
+    },
+    "tag": {
+      "en": "Today",
+      "es": "Hoy"
     }
   },
   "preview": {
     "note": {
-      "en": "Preview: menu and prices are samples",
-      "es": "Vista previa: menú y precios de muestra"
+      "en": "Preview: not the live website yet",
+      "es": "Vista previa: aún no es la página oficial"
     }
   }
 }

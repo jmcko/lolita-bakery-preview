@@ -1,0 +1,10 @@
+{
+  "_help": [
+    "What's in the case TODAY. Bakery items listed here can be ordered for pickup or delivery today; everything else needs to be ordered ahead.",
+    "date: today's date as YYYY-MM-DD. If it isn't today, the site treats the list as not posted yet (so yesterday's list never shows by mistake).",
+    "items: the item ids from menu.json (e.g. \"concha\", \"bolillo\", \"cinnamon-roll\").",
+    "Easier for the shop: a Google Sheet. Put its published CSV link in info.json → orders.today.sheetCsv and this file is ignored. See README.md."
+  ],
+  "date": "",
+  "items": []
+}

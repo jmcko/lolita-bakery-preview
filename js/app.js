@@ -75,6 +75,7 @@
   const links = () => ({
     directions: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(INFO.mapQuery || addressOneLine()),
     mailto: 'mailto:' + INFO.email,
+    tel: INFO.phoneLink ? 'tel:' + INFO.phoneLink : '',
     facebook: INFO.facebook,
     instagram: INFO.instagram
   });
@@ -86,6 +87,8 @@
       if (href) a.setAttribute('href', href); else a.hidden = true;
     });
     $$('[data-info="email"]').forEach((el) => { el.textContent = INFO.email; });
+    $$('[data-info="phone"]').forEach((el) => { el.textContent = INFO.phone || ''; });
+    $$('[data-info-row="phone"]').forEach((el) => { el.hidden = !INFO.phone; });
     $$('[data-info="addressLines"]').forEach((el) => {
       el.innerHTML = `<span>${esc(addr().street)}</span><br><span>${esc(addr().city)}, ${esc(addr().state)} ${esc(addr().zip)}</span>`;
     });
@@ -116,6 +119,7 @@
       '@type': 'Bakery',
       name: INFO.name,
       email: INFO.email,
+      telephone: INFO.phone || undefined,
       servesCuisine: 'Mexican',
       description: t('meta.description'),
       address: { '@type': 'PostalAddress', streetAddress: addr().street, addressLocality: addr().city, addressRegion: addr().state, postalCode: addr().zip, addressCountry: 'US' },
@@ -127,12 +131,32 @@
   /* ---------- menus (menu.json) ---------- */
   const orderables = new Map();   // item id -> { item, area }
   const ordersOn = () => !!(INFO.orders && INFO.orders.enabled);
+  // payment.mode 'external' + url: every order button goes to the register's online ordering page and the site's cart is hidden
+  const payOnline = () => { const p = (INFO.orders || {}).payment || {}; return ordersOn() && p.mode === 'external' && !!p.url; };
+  const cartOn = () => ordersOn() && !payOnline();
   const rendered = new Set();
 
   function tagHtml(tag) {
     if (tag === 'favorite') return `<span class="tag">${esc(t('common.favorite'))}</span>`;
     if (tag === 'seasonal') return `<span class="tag tag--seasonal">${esc(t('common.seasonal'))}</span>`;
     return '';
+  }
+
+  const hasOptions = (item) => Array.isArray(item.options) && item.options.length > 0;
+  const optPrices = (item) => item.options.map((o) => o.price).filter((p) => p != null);
+  // the price shown on the item line: "$4.25", "From $3.50" when options differ, or "Ask"
+  function priceLabel(item, whole) {
+    if (!hasOptions(item)) return item.fromPrice && item.price != null ? t('common.from') + ' ' + money(item.price, whole) : money(item.price, whole);
+    const ps = optPrices(item);
+    if (!ps.length) return t('common.ask');
+    const lo = Math.min(...ps), hi = Math.max(...ps);
+    return lo === hi ? money(lo, whole) : t('common.from') + ' ' + money(lo, whole);
+  }
+  function badgeHtml(item) {
+    let out = '';
+    if (item.badge) out += `<span class="tag tag--note">${esc(L(item.badge))}</span>`;
+    if (inToday(item.id)) out += `<span class="tag tag--today">${icon('i-sun')}${esc(t('today.tag'))}</span>`;
+    return out;
   }
 
   function qtyHtml(item, key, name, count) {
@@ -148,9 +172,20 @@
     const box = $(`[data-menu="${area}"]`);
     if (!box || !Array.isArray(MENU[area])) return;
     const showPrices = MENU.showPrices !== false;
-    const canOrder = ordersOn() && (area === 'bakery' || area === 'coffee');
+    const canOrder = cartOn() && (area === 'bakery' || area === 'coffee');
     let n = 0;
-    box.innerHTML = MENU[area].map((cat) => `
+    const jump = MENU[area].length > 3 ? `
+      <nav class="menu-jump" aria-label="${esc(t('menu.jump'))}">
+        <ul>${MENU[area].map((cat) => `<li><a href="#cat-${esc(cat.id)}">${esc(L(cat.title))}</a></li>`).join('')}</ul>
+        <label class="menu-jump__pick">
+          <span class="menu-jump__label">${esc(t('menu.jump'))}</span>
+          <select data-menu-jump>
+            <option value="">${esc(t('menu.choose'))}</option>
+            ${MENU[area].map((cat) => `<option value="cat-${esc(cat.id)}">${esc(L(cat.title))}</option>`).join('')}
+          </select>
+        </label>
+      </nav>` : '';
+    box.innerHTML = jump + MENU[area].map((cat) => `
       <section class="cat" aria-labelledby="cat-${esc(cat.id)}">
         <div class="cat__head">
           <h4 class="cat__title" id="cat-${esc(cat.id)}">${esc(L(cat.title))}</h4>
@@ -158,15 +193,19 @@
         </div>
         <ul class="cat__list">
           ${cat.items.map((item) => `
-            <li class="item" data-reveal style="--i:${Math.min(n++ % 8, 7)}" data-item="${esc(item.id)}">
+            <li class="item${hasOptions(item) ? ' item--opts' : ''}" data-reveal style="--i:${Math.min(n++ % 8, 7)}" data-item="${esc(item.id)}">
               <div class="item__top">
-                <span class="item__name">${esc(L(item.name))}${tagHtml(item.tag)}</span>
-                ${showPrices ? `<span class="item__lead" aria-hidden="true"></span><span class="item__price">${esc(money(item.price))}</span>` : ''}
+                <span class="item__name">${esc(L(item.name))}${tagHtml(item.tag)}${badgeHtml(item)}</span>
+                ${showPrices ? `<span class="item__lead" aria-hidden="true"></span><span class="item__price">${esc(priceLabel(item))}</span>` : ''}
               </div>
               <div class="item__bottom">
                 <p class="item__desc">${esc(L(item.desc))}</p>
-                ${canOrder && item.orderable ? qtyHtml(item) : ''}
+                ${canOrder && item.orderable && !hasOptions(item) ? qtyHtml(item) : ''}
               </div>
+              ${hasOptions(item) ? `<ul class="opts">${item.options.map((o, oi) => {
+                const key = `${item.id}@${oi}`, label = L(o);
+                return `<li class="opt"><span class="opt__text"><span class="opt__name">${esc(label)}</span>${showPrices ? `<span class="opt__price">${esc(money(o.price))}</span>` : ''}</span>${canOrder && item.orderable ? qtyHtml(item, key, `${L(item.name)} · ${label}`) : ''}</li>`;
+              }).join('')}</ul>` : ''}
             </li>`).join('')}
         </ul>
       </section>`).join('');
@@ -182,7 +221,7 @@
         <div class="also">
           <${h} class="also__title">${esc(L(cat.title))}</${h}>
           <ul class="also__list">
-            ${cat.items.map((item) => `<li class="chip">${icon('floral-mini')}${esc(L(item.name))}</li>`).join('')}
+            ${cat.items.map((item) => `<li class="chip">${icon('floral-mini')}${esc(L(item.name))}${MENU.showPrices !== false && (item.price != null || hasOptions(item)) ? `<span class="chip__price">${esc(priceLabel(item, true))}</span>` : ''}</li>`).join('')}
           </ul>
         </div>`;
     if (alsoSlot) {
@@ -212,10 +251,10 @@
                 <h4 class="card__name">${esc(name)}</h4>
                 <p class="card__desc">${esc(L(item.desc))}</p>
                 <div class="card__foot">
-                  ${showPrices && item.price != null ? `<span class="card__price">${item.fromPrice ? esc(t('common.from')) + ' ' : ''}${esc(money(item.price, true))}</span>` : '<span></span>'}
+                  ${showPrices && (item.price != null || hasOptions(item)) ? `<span class="card__price">${esc(priceLabel(item, true))}</span>` : showPrices ? `<span class="card__price card__price--ask">${esc(t('clothing.priceAsk'))}</span>` : '<span></span>'}
                   <a class="card__ask" href="${esc(ask)}" aria-label="${esc(t('clothing.askSubject', { item: name }))}"><span>${esc(t('clothing.ask'))}</span>${icon('i-arrow-right')}</a>
                 </div>
-                ${ordersOn() && item.orderable ? buyHtml(item, name) : ''}
+                ${cartOn() && item.orderable ? buyHtml(item, name) : ''}
               </li>`;
             }).join('')}
           </ul>`;
@@ -226,9 +265,10 @@
   }
 
   function buyHtml(item, name) {
-    const sizes = item.sizes ? (item.sizes[lang] || item.sizes.en || []) : null;
+    const sizes = hasOptions(item) ? item.options.map((o) => `${L(o)} · ${money(o.price, true)}`)
+      : item.sizes ? (item.sizes[lang] || item.sizes.en || []) : null;
     const sel = sizes ? `<select class="card__size" id="size-${esc(item.id)}" aria-label="${esc(t('cart.size') + ': ' + name)}">
-        <option value="">${esc(t('cart.size'))}</option>${sizes.map((sz, i) => `<option value="${i}">${esc(sz)}</option>`).join('')}
+        <option value="">${esc(t(hasOptions(item) ? 'cart.choose' : 'cart.size'))}</option>${sizes.map((sz, i) => `<option value="${i}">${esc(sz)}</option>`).join('')}
       </select>` : `<span class="card__onesize">${esc(t('cart.oneSize'))}</span>`;
     return `<div class="card__buy">${sel}
       <button type="button" class="card__add" data-add="${esc(item.id)}">${icon('i-bag')}<span class="card__add-text">${esc(t('cart.addToCart'))}</span></button>
@@ -255,7 +295,85 @@
     renderList('coffee');
     renderCatalog();
     renderGalleries();
-    $$('[data-preorder-only]').forEach((el) => { el.hidden = !ordersOn(); });
+    renderToday();
+    $$('[data-preorder-only]').forEach((el) => { el.hidden = !cartOn(); });
+    const pay = (INFO.orders || {}).payment || {};
+    $$('[data-online-only]').forEach((el) => {
+      el.hidden = !payOnline();
+      if (payOnline()) { el.setAttribute('href', pay.url); el.setAttribute('target', '_blank'); el.setAttribute('rel', 'noopener'); }
+      const lab = $('[data-online-label]', el);
+      if (lab && pay.label) lab.textContent = L(pay.label);
+    });
+  }
+
+  /* ---------- "available today" (content/today.json or a published Google Sheet) ---------- */
+  let TODAY = { date: '', items: new Set(), loaded: false };
+  // the shop's own clock: "today" and the cutoff use the shop's time zone, wherever the customer is
+  function shopNow() {
+    const tz = (INFO.orders || {}).timeZone || 'America/New_York';
+    let parts;
+    try { parts = new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()); }
+    catch (e) { parts = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()); }
+    const g = (type) => (parts.find((p) => p.type === type) || {}).value || '00';
+    return { date: `${g('year')}-${g('month')}-${g('day')}`, time: `${g('hour') === '24' ? '00' : g('hour')}:${g('minute')}` };
+  }
+  const shopDatePlus = (n) => { const [y, m, d] = shopNow().date.split('-').map(Number); const dt = new Date(Date.UTC(y, m - 1, d + n, 12)); return dt.toISOString().slice(0, 10); };
+  const todayLive = () => {
+    if (!TODAY.loaded || !TODAY.items.size) return false;
+    const need = ((INFO.orders || {}).today || {}).requireDate !== false;
+    return !need || TODAY.date === shopNow().date;
+  };
+  const inToday = (id) => todayLive() && TODAY.items.has(id);
+
+  // a published Google Sheet: rows of  id | name | available (TRUE / yes / x).  A row "date | 2026-12-01" sets the day.
+  function parseCsv(text) {
+    const rows = []; let row = [], cell = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) { if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; } else if (c === '"') q = false; else cell += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(cell); cell = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+      else cell += c;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+  async function loadToday() {
+    const src = ((INFO.orders || {}).today || {}).sheetCsv;
+    try {
+      if (src) {
+        const rows = parseCsv(await fetch(src, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }));
+        const items = new Set(); let date = '';
+        rows.forEach((r) => {
+          const a = (r[0] || '').trim(), last = (r[r.length - 1] || '').trim().toLowerCase();
+          if (/^(date|fecha)$/i.test(a)) { date = normDate((r[1] || '').trim()); return; }
+          if (a && orderables.has(a) && /^(true|yes|y|x|si|sí|1|✓|✔)$/.test(last)) items.add(a);
+        });
+        TODAY = { date, items, loaded: true };
+      } else {
+        const j = await fetch('content/today.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {}));
+        TODAY = { date: normDate(j.date || ''), items: new Set((j.items || []).filter((id) => orderables.has(id))), loaded: true };
+      }
+    } catch (e) { console.warn('[lolita] no "available today" list', e); TODAY = { date: '', items: new Set(), loaded: true }; }
+  }
+  // accepts 2026-12-01, 12/1/2026 or 12/01/26
+  function normDate(s) {
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    const m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
+    if (!m) return '';
+    const y = m[3].length === 2 ? '20' + m[3] : m[3];
+    return `${y}-${m[1].padStart(2, '0')}-${m[2].padStart(2, '0')}`;
+  }
+  function renderToday() {
+    const box = $('[data-today]');
+    if (!box) return;
+    const live = todayLive();
+    box.hidden = !live;
+    if (!live) return;
+    const names = Array.from(TODAY.items).map((id) => L(orderables.get(id).item.name));
+    $('[data-today-list]', box).innerHTML = names.map((nm) => `<li class="chip chip--today">${icon('i-sun')}${esc(nm)}</li>`).join('');
+    $('[data-today-note]', box).textContent = cartOn() ? t('today.note') : t('today.noteNoCart');
   }
 
   /* ---------- photo galleries (content/photos.json) ---------- */
@@ -725,16 +843,22 @@
   const orders = () => INFO.orders || {};
   const maxPer = () => orders().maxPerItem || 60;
   const parseKey = (key) => { const [id, sz] = key.split('@'); return { id, size: sz == null ? null : parseInt(sz, 10) }; };
-  const sizeLabel = (item, size) => (size == null || !item.sizes ? '' : ((item.sizes[lang] || item.sizes.en || [])[size] || ''));
+  // "size" is the chosen option (priced sizes/flavors) or clothing size, by its position in the list
+  const sizeLabel = (item, size) => {
+    if (size == null) return '';
+    if (hasOptions(item)) return item.options[size] ? L(item.options[size]) : '';
+    return item.sizes ? ((item.sizes[lang] || item.sizes.en || [])[size] || '') : '';
+  };
   function entry(key) {
     const { id, size } = parseKey(key);
     const o = orderables.get(id);
     if (!o) return null;
     if (size != null && !sizeLabel(o.item, size)) return null;
-    if (size == null && o.item.sizes) return null;
+    if (size == null && (o.item.sizes || hasOptions(o.item))) return null;
     return { item: o.item, area: o.area, size };
   }
-  const lineName = (e) => L(e.item.name) + (e.size != null ? ' · ' + t('cart.sizeLine', { size: sizeLabel(e.item, e.size) }) : '');
+  const unitPrice = (e) => (hasOptions(e.item) ? (e.item.options[e.size] || {}).price : e.item.price);
+  const lineName = (e) => L(e.item.name) + (e.size == null ? '' : hasOptions(e.item) ? ' · ' + sizeLabel(e.item, e.size) : ' · ' + t('cart.sizeLine', { size: sizeLabel(e.item, e.size) }));
   const areasInCart = () => new Set(Array.from(cart.keys()).map((k) => (entry(k) || {}).area).filter(Boolean));
 
   function loadCart() {
@@ -754,7 +878,8 @@
     cart.forEach((q, key) => {
       const e = entry(key);
       if (!e) return;
-      if (e.item.price == null) unpriced = true; else sum += e.item.price * q;
+      const p = unitPrice(e);
+      if (p == null) unpriced = true; else sum += p * q;
       if (e.item.fromPrice) from = true;
     });
     return { sum, unpriced, from };
@@ -794,7 +919,7 @@
     const count = pieces();
     const tot = totals();
     const { sum, unpriced } = tot;
-    const on = count > 0 && ordersOn();
+    const on = count > 0 && cartOn();
     const tray = $('[data-tray]');
     if (tray) {
       tray.hidden = false;
@@ -808,7 +933,7 @@
     }
     const headBtn = $('[data-cart-btn]');
     if (headBtn) {
-      headBtn.hidden = !ordersOn();
+      headBtn.hidden = !cartOn();
       const badge = $('[data-cart-count]', headBtn);
       badge.textContent = String(count);
       badge.hidden = count === 0;
@@ -828,10 +953,10 @@
     list.innerHTML = groups.map((g) => `
       <li class="po__group po__group--${g.area}">${esc(t('nav.' + g.area))}</li>
       ${g.keys.map((key) => {
-        const e = entry(key), q = cart.get(key), it = e.item;
-        const each = it.price == null ? t('cart.priceToConfirm')
-          : it.fromPrice ? t('cart.from', { price: money(it.price, true) })
-          : `${t('cart.each', { price: money(it.price) })} · ${money(it.price * q)}`;
+        const e = entry(key), q = cart.get(key), it = e.item, up = unitPrice(e);
+        const each = up == null ? t('cart.priceToConfirm')
+          : it.fromPrice ? t('cart.from', { price: money(up, true) })
+          : `${t('cart.each', { price: money(up) })} · ${money(up * q)}`;
         return `<li class="po__line po__line--${g.area}">
           <span class="po__line-name">${esc(lineName(e))}</span>
           ${qtyHtml(it, key, lineName(e), q)}
@@ -850,34 +975,53 @@
       note.hidden = !clothing && !tot.unpriced;
     }
     const lead = $('[data-lead-time]');
-    if (lead) lead.hidden = !areasInCart().has('bakery');
+    if (lead) {
+      const bakery = areasInCart().has('bakery');
+      lead.hidden = !bakery;
+      if (bakery) {
+        const cut = orders().nextDayCutoff, now = shopNow();
+        const before = !cut || now.time < cut;
+        let txt = cut ? (before ? t('cart.cutoffBefore', { time: fmtTime(cut) })
+          : t('cart.cutoffAfter', { time: fmtTime(cut), date: fmtDate(shopDatePlus(2), { weekday: 'long', month: 'long', day: 'numeric' }) })) : t('cart.leadTime');
+        if (todayLive()) txt += ' ' + t('cart.todayOk');
+        lead.textContent = txt;
+      }
+    }
     updateDateBounds();
   }
 
-  // dates as yyyy-mm-dd in the visitor's local time
-  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  const addDays = (n) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return d; };
+  // dates are yyyy-mm-dd strings in the shop's time zone (see shopNow / shopDatePlus)
   const parseIso = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d, 12); };
   const fmtDate = (s, opts) => new Intl.DateTimeFormat(locale(), opts).format(parseIso(s));
   const fmtTime = (s) => { const [h, m] = s.split(':').map(Number); return new Date(2000, 0, 1, h, m).toLocaleTimeString(locale(), { hour: 'numeric', minute: '2-digit' }); };
 
-  // earliest pickup day: the strictest section in the cart (bakery needs notice, coffee and clothing can be today)
-  function minDays() {
+  // how many days ahead one cart line needs: bakery items need notice (1 day, 2 after the cutoff)
+  // unless they're on today's list; coffee and clothing can be today
+  function daysNeeded(key) {
+    const e = entry(key);
+    if (!e) return 0;
     const m = orders().minDaysAhead;
-    if (typeof m === 'number') return m;
-    let d = 0;
-    areasInCart().forEach((a) => { d = Math.max(d, (m && m[a]) || 0); });
-    // too late for a pickup today? then tomorrow is the first option
-    if (d === 0 && orders().latestPickup && nowPlus(30) > orders().latestPickup) d = 1;
+    let d = typeof m === 'number' ? m : ((m && m[e.area]) || 0);
+    if (d >= 1 && orders().nextDayCutoff && shopNow().time >= orders().nextDayCutoff) d = Math.max(d, 2);
+    if (e.area === 'bakery' && inToday(e.item.id)) d = 0;
     return d;
   }
-  // "HH:MM" for now + some minutes (same-day orders need a little time to prepare)
-  const nowPlus = (mins) => { const n = new Date(Date.now() + mins * 60000); return `${String(n.getHours()).padStart(2, '0')}:${String(n.getMinutes()).padStart(2, '0')}`; };
+  // earliest day for the whole cart: the strictest line wins
+  function minDays() {
+    let d = 0;
+    cart.forEach((q, key) => { d = Math.max(d, daysNeeded(key)); });
+    // too late for anything today? then tomorrow is the first option
+    if (d === 0 && orders().latestPickup && nowPlus(leadMins()) > orders().latestPickup) d = 1;
+    return d;
+  }
+  const leadMins = () => orders().sameDayLeadMinutes || 30;
+  // "HH:MM" in the shop's time zone for now + some minutes (same-day orders need a little time to prepare)
+  const nowPlus = (mins) => { const [h, m] = shopNow().time.split(':').map(Number); const t2 = Math.min(h * 60 + m + mins, 23 * 60 + 59); return `${String(Math.floor(t2 / 60)).padStart(2, '0')}:${String(t2 % 60).padStart(2, '0')}`; };
   function updateDateBounds() {
     const dateIn = $('#po-date'), timeIn = $('#po-time');
     if (!dateIn) return;
-    dateIn.min = iso(addDays(minDays()));
-    dateIn.max = iso(addDays(orders().maxDaysAhead || 60));
+    dateIn.min = shopDatePlus(minDays());
+    dateIn.max = shopDatePlus(orders().maxDaysAhead || 60);
     if (orders().earliestPickup) timeIn.min = orders().earliestPickup;
     if (orders().latestPickup) timeIn.max = orders().latestPickup;
   }
@@ -900,9 +1044,9 @@
       const sel = $('.card__size', card);
       const err = $('.card__err', card);
       let key = id;
-      if (o.item.sizes) {
+      if (o.item.sizes || hasOptions(o.item)) {
         if (!sel || sel.value === '') {
-          err.textContent = t('cart.chooseSize');
+          err.textContent = t(hasOptions(o.item) ? 'cart.chooseOption' : 'cart.chooseSize');
           sel.setAttribute('aria-invalid', 'true');
           sel.focus();
           return;
@@ -919,9 +1063,22 @@
       btn._t = setTimeout(() => { btn.classList.remove('is-added'); label.textContent = t('cart.addToCart'); }, 1600);
     }
 
+    document.addEventListener('change', (e) => {
+      const pick = e.target.closest('[data-menu-jump]');
+      if (!pick || !pick.value) return;
+      const cat = document.getElementById(pick.value);
+      if (cat) { cat.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' }); const h = $('.cat__title', cat); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+      pick.value = '';
+    });
     document.addEventListener('click', (e) => {
       const add = e.target.closest('[data-add]');
       if (add) { addFromCard(add); return; }
+      const pill = e.target.closest('.opt');
+      if (pill && !e.target.closest('.qty')) {
+        const q = $('.qty', pill);
+        if (q && q.dataset.count === '0') $('.qty__more', q).click();
+        return;
+      }
       const btn = e.target.closest('.qty__btn');
       if (!btn) return;
       const q = btn.closest('[data-qty]');
@@ -965,9 +1122,34 @@
 
     $$('[data-preorder-open]').forEach((b) => b.addEventListener('click', open));
     $$('[data-cake-order]').forEach((b) => b.addEventListener('click', () => {
-      if (!cart.has('party-cake')) step('party-cake', 1);
-      open();
+      const cat = $('#cat-postres');
+      if (!cat) return;
+      cat.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' });
+      const first = $('.qty__more', cat);
+      if (first) setTimeout(() => first.focus({ preventScroll: true }), reduced() ? 0 : 600);
     }));
+
+    // pickup or delivery
+    const fulfill = () => ((form.elements.fulfill && form.elements.fulfill.value) || 'pickup');
+    const deliveryOn = () => !!(orders().delivery && orders().delivery.enabled);
+    function syncFulfill() {
+      const del = deliveryOn() && fulfill() === 'delivery';
+      $$('[data-delivery-only]', form).forEach((el) => { el.hidden = !del; });
+      $('[data-fulfill-group]', form).hidden = !deliveryOn();
+      $('[data-label-date]', form).textContent = t(del ? 'cart.dateDelivery' : 'cart.date');
+      $('[data-label-time]', form).textContent = t(del ? 'cart.timeDelivery' : 'cart.time');
+      const info = $('[data-delivery-info]', form);
+      if (info) {
+        const dv = orders().delivery || {};
+        const fees = Array.isArray(dv.fees) ? dv.fees : [];
+        info.innerHTML = (fees.length
+          ? `<strong>${esc(t('cart.deliveryFees'))}</strong> ${fees.map((f) => `${esc(L(f))}: ${esc(money(f.fee, true))}`).join(' · ')}.`
+          : esc(t('cart.deliveryFeeNote'))) + (dv.maxMiles ? ' ' + esc(t('cart.deliveryMax', { n: dv.maxMiles })) : '');
+      }
+    }
+    form.addEventListener('change', (e) => { if (e.target.name === 'fulfill') { syncFulfill(); if (tried) validate(); } });
+    api.syncFulfill = syncFulfill;
+    syncFulfill();
     $('[data-preorder-close]').addEventListener('click', close);
     dialog.addEventListener('click', (e) => { if (e.target === dialog) close(); });
     $('[data-preorder-clear]').addEventListener('click', () => { cart.clear(); saveCart(); updateCartUI(); });
@@ -990,16 +1172,24 @@
       updateDateBounds();
       if (!cart.size) errs.items = t('cart.errItems');
       const min = f.date.min, max = f.date.max, d = f.date.value;
-      if (!d || d < min || d > max) errs.date = t('cart.errDate', { min: fmtDate(min, { month: 'long', day: 'numeric' }) });
+      if (!d || d < min || d > max) {
+        const ahead = Array.from(cart.keys()).filter((k) => daysNeeded(k) > 0 && entry(k).area === 'bakery');
+        errs.date = d && d < min && ahead.length && min <= shopDatePlus(2)
+          ? t('cart.errNotToday', { items: ahead.slice(0, 3).map((k) => lineName(entry(k))).join(', ') + (ahead.length > 3 ? '…' : ''), min: fmtDate(min, { weekday: 'long', month: 'long', day: 'numeric' }) })
+          : t('cart.errDate', { min: fmtDate(min, { month: 'long', day: 'numeric' }) });
+      }
       const tMin = f.time.min, tMax = f.time.max, tv = f.time.value;
       if (!tv) errs.time = t('cart.errTime');
       else if ((tMin && tv < tMin) || (tMax && tv > tMax)) errs.time = t('cart.errTimeRange', { min: fmtTime(tMin || '00:00'), max: fmtTime(tMax || '23:59') });
-      else if (d === iso(addDays(0)) && tv < nowPlus(30)) errs.time = t('cart.errTimePast');
+      else if (d === shopNow().date && tv < nowPlus(leadMins())) errs.time = t('cart.errTimePast', { n: leadMins() });
       if (f.name.value.trim().length < 2) errs.name = t('cart.errName');
-      if ((f.phone.value.match(/\d/g) || []).length < 10) errs.phone = t('cart.errPhone');
-      const em = f.email.value.trim();
+      // a phone number or an email (or both), so the shop can confirm and remind
+      const ph = f.phone.value.trim(), em = f.email.value.trim();
+      if (!ph && !em) errs.phone = t('cart.errContact');
+      else if (ph && (ph.match(/\d/g) || []).length < 10) errs.phone = t('cart.errPhone');
       if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) errs.email = t('cart.errEmail');
-      ['items', 'date', 'time', 'name', 'phone', 'email'].forEach((k) => setError(k, errs[k]));
+      if (deliveryOn() && fulfill() === 'delivery' && f.address.value.trim().length < 8) errs.address = t('cart.errAddress');
+      ['items', 'date', 'time', 'name', 'phone', 'email', 'address'].forEach((k) => setError(k, errs[k]));
       return errs;
     }
 
@@ -1013,26 +1203,28 @@
         if (!keys.length) return;
         lines.push(t('nav.' + area) + ':');
         keys.forEach((k) => {
-          const e = entry(k), q = cart.get(k), it = e.item;
-          const price = it.price == null ? t('cart.priceToConfirm') : it.fromPrice ? t('cart.from', { price: money(it.price * q, true) }) : money(it.price * q);
+          const e = entry(k), q = cart.get(k), it = e.item, up = unitPrice(e);
+          const price = up == null ? t('cart.priceToConfirm') : it.fromPrice ? t('cart.from', { price: money(up * q, true) }) : money(up * q);
           lines.push(`• ${q} × ${lineName(e)}: ${price}`);
         });
         lines.push('');
       });
       const tot = totals();
       const when = `${fmtDate(f.date.value, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}, ${fmtTime(f.time.value)}`;
+      const del = deliveryOn() && fulfill() === 'delivery';
       const body = [
-        t('cart.mailHello'), '',
+        t(del ? 'cart.mailHelloDelivery' : 'cart.mailHello'), '',
         ...lines,
-        `${t('cart.estimate')}: ${totalLine(tot)}`, '',
-        `${t('cart.mailPickup')}: ${when}`,
+        `${t('cart.estimate')}: ${totalLine(tot)}` + (del ? ` + ${t('cart.mailDeliveryFee')}` : ''), '',
+        `${t(del ? 'cart.mailDelivery' : 'cart.mailPickup')}: ${when}`,
+        del ? `${t('cart.mailAddress')}: ${f.address.value.trim().replace(/\s*\n\s*/g, ', ')}` : null,
         `${t('cart.mailName')}: ${f.name.value.trim()}`,
-        `${t('cart.mailPhone')}: ${f.phone.value.trim()}`,
+        f.phone.value.trim() ? `${t('cart.mailPhone')}: ${f.phone.value.trim()}` : null,
         f.email.value.trim() ? `${t('cart.mailEmail')}: ${f.email.value.trim()}` : null,
         f.notes.value.trim() ? `${t('cart.mailNotes')}: ${f.notes.value.trim()}` : null,
-        '', t('cart.mailPay'), t('cart.mailThanks')
+        '', t(del ? 'cart.mailPayDelivery' : 'cart.mailPay'), t('cart.mailThanks')
       ].filter((x) => x !== null).join('\n');
-      const subject = t('cart.mailSubject', { date: fmtDate(f.date.value, { weekday: 'short', month: 'short', day: 'numeric' }), name: f.name.value.trim() });
+      const subject = t(del ? 'cart.mailSubjectDelivery' : 'cart.mailSubject', { date: fmtDate(f.date.value, { weekday: 'short', month: 'short', day: 'numeric' }), name: f.name.value.trim() });
       const to = orders().sendTo || INFO.email;
       const href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\n/g, '\r\n'))}`;
       return { body, subject, href, to };
@@ -1042,7 +1234,7 @@
       e.preventDefault();
       tried = true;
       const errs = validate();
-      const firstBad = ['items', 'date', 'time', 'name', 'phone', 'email'].find((k) => errs[k]);
+      const firstBad = ['items', 'date', 'time', 'address', 'name', 'phone', 'email'].find((k) => errs[k]);
       if (firstBad) {
         const el = firstBad === 'items' ? $(`[data-error-for="items"]`, form) : form.elements[firstBad];
         if (firstBad === 'items') el.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' });
@@ -1084,6 +1276,7 @@
     applyInfo();
     renderMenus();
     updateCartUI();
+    if (api.syncFulfill) api.syncFulfill();
     lightbox.refresh();
     $$('video[data-video]').forEach(syncVideoButton);
     navApi.moveInk();
@@ -1125,6 +1318,7 @@
 
     lang = pickLang();
     indexOrderables();
+    await loadToday();
     const year = $('[data-year]');
     if (year) year.textContent = String(new Date().getFullYear());
 

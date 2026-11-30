@@ -1,15 +1,17 @@
 {
   "_help": [
     "All menu and catalog items live in this one file. The page builds itself from it.",
+    "Prices come from Lolita's own product list (register export, Nov 29, 2026).",
     "Every item has English (en) and Spanish (es) text side by side. Edit both.",
     "price: a number like 1.5 (shown as $1.50), or null to show 'Ask' / 'Pregunta'.",
+    "options: sizes or flavors with their own price, e.g. [{ \"en\": \"Small\", \"es\": \"Chico\", \"price\": 3.5 }]. Customers pick one when they order. Leave price out of the item when it has options.",
+    "badge: a short label on the item, e.g. { \"en\": \"Thursdays only\", \"es\": \"Solo jueves\" }.",
     "tag: \"favorite\", \"seasonal\" or null.",
-    "orderable: true = shows a + / Add to cart button so customers can order it for pickup.",
-    "sizes (clothing): sizes to choose from, English and Spanish labels in the same order, e.g. S/M/L = CH/M/G. Leave it out for one-size items.",
-    "fromPrice (clothing): true shows the price as 'From $45'.",
+    "orderable: true = customers can add it to the cart. false = shown on the menu only (e.g. 'coming soon').",
+    "sizes (clothing): sizes to choose from, English and Spanish labels in the same order, e.g. S/M/L = CH/M/G.",
     "image (clothing): path to a photo in assets/img/catalog/ (640x800, portrait 4:5).",
     "showPrices: set to false to hide every price on the site.",
-    "These are SAMPLE items and prices until the real menu arrives. See README.md."
+    "The 'id' of a bakery item is also its name in the 'Available today' list (content/today.json or the Google Sheet). Don't change ids casually."
   ],
   "currency": "$",
   "showPrices": true,
@@ -20,41 +22,150 @@
       "title": { "en": "Pan dulce", "es": "Pan dulce" },
       "note": { "en": "Price per piece", "es": "Precio por pieza" },
       "items": [
-        { "id": "concha", "name": { "en": "Concha", "es": "Concha" }, "desc": { "en": "Soft sweet bun with a crackly vanilla, chocolate or pink sugar shell.", "es": "Pan suave con costra de azúcar de vainilla, chocolate o rosa." }, "price": 1.5, "tag": null, "orderable": true },
-        { "id": "cuerno", "name": { "en": "Cuerno", "es": "Cuerno" }, "desc": { "en": "Buttery, flaky Mexican croissant.", "es": "Cuerno hojaldrado de mantequilla." }, "price": 1.75, "tag": null, "orderable": true },
-        { "id": "oreja", "name": { "en": "Oreja", "es": "Oreja" }, "desc": { "en": "Caramelized puff pastry, crisp and golden.", "es": "Hojaldre caramelizado, crujiente y dorado." }, "price": 1.75, "tag": null, "orderable": true },
-        { "id": "marranito", "name": { "en": "Marranito", "es": "Marranito" }, "desc": { "en": "Little pig-shaped gingerbread made with piloncillo.", "es": "Cochinito de piloncillo, suave y especiado." }, "price": 1.25, "tag": null, "orderable": true },
-        { "id": "empanada-pina", "name": { "en": "Pineapple empanada", "es": "Empanada de piña" }, "desc": { "en": "Flaky turnover filled with pineapple jam.", "es": "Empanada hojaldrada rellena de piña." }, "price": 2.25, "tag": null, "orderable": true },
-        { "id": "besos", "name": { "en": "Besos", "es": "Besos" }, "desc": { "en": "Two little domes joined with jam and rolled in coconut.", "es": "Dos mitades unidas con mermelada y cubiertas de coco." }, "price": 1.75, "tag": null, "orderable": true },
-        { "id": "polvoron", "name": { "en": "Polvorón", "es": "Polvorón" }, "desc": { "en": "Crumbly shortbread cookie in pink, yellow and white.", "es": "Galleta que se deshace en la boca: rosa, amarilla y blanca." }, "price": 1.0, "tag": null, "orderable": true }
+        { "id": "concha", "name": { "en": "Conchas", "es": "Conchas" }, "desc": { "en": "Soft, pillowy sweet bread with a crumbly vanilla or chocolate sugar shell.", "es": "Pan suave y esponjoso con costra de azúcar de vainilla o chocolate." }, "price": 1.75, "tag": "favorite", "orderable": true },
+        { "id": "concha-mini", "name": { "en": "Mini conchas", "es": "Conchitas" }, "desc": { "en": "Bite-size conchas with the same crisp sugar shell.", "es": "Conchas pequeñitas con la misma costra de azúcar." }, "options": [ { "en": "1 piece", "es": "1 pieza", "price": 1.5 }, { "en": "Half dozen", "es": "Media docena", "price": 6 } ], "tag": null, "orderable": true },
+        { "id": "piernas", "name": { "en": "Piernas (filled conchas)", "es": "Piernas (conchas rellenas)" }, "desc": { "en": "Conchas with a generous sweet filling inside.", "es": "Conchas con un relleno dulce generoso." }, "price": 3.5, "tag": null, "orderable": true },
+        { "id": "novias", "name": { "en": "Novias", "es": "Novias" }, "desc": { "en": "Braided knot of sweet bread rolled in sugar.", "es": "Pan trenzado en nudo y revolcado en azúcar." }, "price": 1.75, "tag": null, "orderable": true },
+        { "id": "payasos", "name": { "en": "Payasos", "es": "Payasos" }, "desc": { "en": "Colorful sugar-topped sweet bread with a soft, cake-like crumb.", "es": "Pan dulce de colores con migajón suave como pastel." }, "price": 1.75, "tag": null, "orderable": true },
+        { "id": "peinetas", "name": { "en": "Peinetas", "es": "Peinetas" }, "desc": { "en": "Comb-shaped flaky pastry with crisp, layered edges.", "es": "Hojaldre en forma de peineta con orillas crujientes." }, "price": 1.75, "tag": null, "orderable": true },
+        { "id": "chispas", "name": { "en": "Chispas", "es": "Chispas" }, "desc": { "en": "Lightly sweet bread with a colorful sprinkle top.", "es": "Pan dulce con chispas de colores." }, "price": 1.75, "tag": null, "orderable": true },
+        { "id": "cocoa", "name": { "en": "Cocoa", "es": "Cocoa" }, "desc": { "en": "Chocolate sweet bread with a tender crumb.", "es": "Pan dulce de chocolate con migajón suave." }, "price": 2.25, "tag": null, "orderable": true },
+        { "id": "coronas", "name": { "en": "Coronas", "es": "Coronas" }, "desc": { "en": "Ring-shaped sweet bread with a buttery crumb.", "es": "Pan dulce en forma de corona, suave y mantequilloso." }, "price": 2, "tag": null, "orderable": true },
+        { "id": "lengua", "name": { "en": "Lenguas", "es": "Lenguas" }, "desc": { "en": "Crisp-edged oval sweet bread with sparkling sugar.", "es": "Pan ovalado de orilla crujiente con azúcar." }, "price": 2, "tag": null, "orderable": true },
+        { "id": "trigo", "name": { "en": "Trigo (whole wheat)", "es": "Trigo" }, "desc": { "en": "Whole-wheat sweet bread with a hearty, nutty flavor.", "es": "Pan dulce de trigo integral con sabor a nuez." }, "price": 2, "tag": null, "orderable": true },
+        { "id": "pelon", "name": { "en": "Pan de pelón", "es": "Pan de pelón" }, "desc": { "en": "Soft, round, lightly sweet roll with a smooth golden crust.", "es": "Pan redondo, suave y poco dulce, de corteza dorada." }, "price": 1.75, "tag": null, "orderable": true },
+        { "id": "rebanadas", "name": { "en": "Rebanadas (buttercream bar)", "es": "Rebanadas" }, "desc": { "en": "Thick-cut sweet bread topped with buttercream.", "es": "Rebanada gruesa de pan dulce con betún de mantequilla." }, "options": [ { "en": "1 piece", "es": "1 pieza", "price": 1.75 }, { "en": "Whole loaf", "es": "Barra entera", "price": 10 } ], "tag": null, "orderable": true },
+        { "id": "cortadillo", "name": { "en": "Cortadillo (pink cake)", "es": "Cortadillo" }, "desc": { "en": "Sponge cake with pink icing and sprinkles.", "es": "Pan de esponja con betún rosa y chispas." }, "price": 2, "tag": null, "orderable": true },
+        { "id": "mantecadas", "name": { "en": "Mantecadas", "es": "Mantecadas" }, "desc": { "en": "Vanilla sponge muffins with a golden dome.", "es": "Panquecitos de vainilla, esponjosos y dorados." }, "price": 1.5, "tag": null, "orderable": true },
+        { "id": "besos", "name": { "en": "Besos / Yoyos", "es": "Besos / Yoyos" }, "desc": { "en": "Two soft domes joined with strawberry filling and dusted with powdered sugar.", "es": "Dos mitades unidas con mermelada de fresa y azúcar glas." }, "price": null, "tag": null, "orderable": true },
+        { "id": "campechanas", "name": { "en": "Campechanas", "es": "Campechanas" }, "desc": { "en": "Crisp, flaky puff pastry with a caramelized sugar glaze.", "es": "Hojaldre crujiente con glaseado de azúcar caramelizado." }, "price": 2.5, "tag": null, "orderable": true },
+        { "id": "vanilla-roll", "name": { "en": "Vanilla rolls", "es": "Roles de vainilla" }, "desc": { "en": "Soft sweet rolls with warm vanilla flavor.", "es": "Roles suaves con sabor a vainilla." }, "price": 2, "tag": null, "orderable": true },
+        { "id": "torcido-canela", "name": { "en": "Cinnamon twist", "es": "Torcido de canela" }, "desc": { "en": "Twisted sweet dough with cinnamon sugar.", "es": "Pan torcido con canela y azúcar." }, "price": 2, "tag": null, "orderable": true },
+        { "id": "surprise-bag", "name": { "en": "Surprise bag", "es": "Bolsa sorpresa" }, "desc": { "en": "A mystery mix of fresh-baked goods from today's case.", "es": "Una mezcla sorpresa de pan recién horneado del día." }, "price": 5.99, "tag": null, "orderable": true }
       ]
     },
     {
-      "id": "pan-salado",
-      "title": { "en": "Bread for tortas", "es": "Pan para tortas" },
-      "note": { "en": "Baked fresh daily", "es": "Horneado fresco cada día" },
+      "id": "galletas",
+      "title": { "en": "Cookies", "es": "Galletas" },
+      "note": { "en": "Price per piece", "es": "Precio por pieza" },
       "items": [
-        { "id": "bolillo", "name": { "en": "Bolillo", "es": "Bolillo" }, "desc": { "en": "Crusty white roll, soft inside.", "es": "Pan blanco crujiente por fuera y suave por dentro." }, "price": 0.75, "tag": null, "orderable": true },
-        { "id": "telera", "name": { "en": "Telera", "es": "Telera" }, "desc": { "en": "Flat, wide roll made for tortas.", "es": "Pan plano y ancho, perfecto para tortas." }, "price": 0.85, "tag": null, "orderable": true }
+        { "id": "polvoron", "name": { "en": "Polvorones (shortbread)", "es": "Polvorones" }, "desc": { "en": "Crumbly shortbread in vanilla, chocolate or strawberry.", "es": "Polvorones de vainilla, chocolate o fresa." }, "options": [ { "en": "Regular", "es": "Normal", "price": 1.5 }, { "en": "Large", "es": "Grande", "price": 2 } ], "tag": null, "orderable": true },
+        { "id": "polvoron-napolitano", "name": { "en": "Neapolitan polvorón", "es": "Polvorón napolitano" }, "desc": { "en": "Vanilla, chocolate and strawberry in one cookie.", "es": "Vainilla, chocolate y fresa en una galleta." }, "price": 1.75, "tag": null, "orderable": true },
+        { "id": "marranito", "name": { "en": "Puerquitos", "es": "Puerquitos" }, "desc": { "en": "Pig-shaped gingerbread made with cinnamon and piloncillo.", "es": "Cochinitos de piloncillo con canela." }, "price": 2, "tag": null, "orderable": true },
+        { "id": "wedding-cookies", "name": { "en": "Wedding cookies", "es": "Galletas de boda" }, "desc": { "en": "Buttery nut cookies rolled in powdered sugar.", "es": "Galletas de mantequilla con nuez y azúcar glas." }, "price": 3.99, "tag": null, "orderable": true },
+        { "id": "choc-chip-cookie", "name": { "en": "Chocolate chip cookie", "es": "Galleta de chispas de chocolate" }, "desc": { "en": "Golden edges, soft center, lots of chocolate chips.", "es": "Orilla dorada, centro suave y muchas chispas de chocolate." }, "price": 2, "tag": null, "orderable": true }
+      ]
+    },
+    {
+      "id": "hojaldres",
+      "title": { "en": "Pastries, rolls and croissants", "es": "Hojaldres, roles y croissants" },
+      "note": { "en": "Price per piece", "es": "Precio por pieza" },
+      "items": [
+        { "id": "cinnamon-roll", "name": { "en": "Cinnamon roll", "es": "Rol de canela" }, "desc": { "en": "Soft spiral dough with cinnamon-sugar butter and a gooey center.", "es": "Rol suave con mantequilla de canela y centro cremoso." }, "price": 4.25, "tag": "favorite", "orderable": true },
+        { "id": "croissant", "name": { "en": "Croissant", "es": "Croissant" }, "desc": { "en": "Flaky, buttery croissant, plain or filled.", "es": "Croissant hojaldrado de mantequilla, sencillo o relleno." }, "options": [ { "en": "Classic", "es": "Clásico", "price": 3.25 }, { "en": "Nutella", "es": "Nutella", "price": 4.5 }, { "en": "Chocolate", "es": "Chocolate", "price": 4.5 }, { "en": "Fruit and cream", "es": "Fruta y crema", "price": 5.5 } ], "tag": null, "orderable": true },
+        { "id": "bear-claw", "name": { "en": "Nutella bear claw", "es": "Garra de oso con Nutella" }, "desc": { "en": "Flaky pastry stuffed with Nutella.", "es": "Hojaldre relleno de Nutella." }, "price": 2.25, "tag": null, "orderable": true },
+        { "id": "conos", "name": { "en": "Conos (cream horns)", "es": "Conos" }, "desc": { "en": "Sweet brioche horns filled with strawberry, mango or raspberry cream.", "es": "Conos de brioche rellenos de crema de fresa, mango o frambuesa." }, "price": 3, "tag": null, "orderable": true },
+        { "id": "nido-fresa", "name": { "en": "Strawberry nest", "es": "Nido de fresa" }, "desc": { "en": "Nest-shaped pastry with glossy strawberry filling.", "es": "Pan en forma de nido con relleno de fresa." }, "price": 3.5, "tag": null, "orderable": true },
+        { "id": "nino-envuelto", "name": { "en": "Niño envuelto (jelly roll)", "es": "Niño envuelto" }, "desc": { "en": "Sponge cake rolled around sweet jelly and dusted with sugar.", "es": "Pan de esponja enrollado con mermelada y azúcar." }, "price": 3, "tag": null, "orderable": true },
+        { "id": "cream-roll", "name": { "en": "Cream roll", "es": "Rol de crema" }, "desc": { "en": "Soft roll swirled with cream and fruit filling.", "es": "Rol suave con crema y relleno de fruta." }, "options": [ { "en": "Strawberry", "es": "Fresa", "price": 4 }, { "en": "Blueberry", "es": "Mora azul", "price": 4 } ], "tag": null, "orderable": true },
+        { "id": "torcido", "name": { "en": "Torcido (laminated twist)", "es": "Torcido" }, "desc": { "en": "Hand-twisted flaky pastry. Peach by special order.", "es": "Hojaldre torcido a mano. Durazno por encargo." }, "options": [ { "en": "Classic", "es": "Clásico", "price": 4 }, { "en": "Blueberry", "es": "Mora azul", "price": 4 }, { "en": "Raspberry", "es": "Frambuesa", "price": 4 } ], "tag": null, "orderable": true },
+        { "id": "almohada", "name": { "en": "Almohada (filo)", "es": "Almohada" }, "desc": { "en": "Pillow-shaped pastry of crisp, paper-thin filo layers.", "es": "Pan de hojas de filo, crujiente y ligero." }, "price": 3, "tag": null, "orderable": true },
+        { "id": "kolaches", "name": { "en": "Kolaches", "es": "Kolaches" }, "desc": { "en": "Soft-baked dough, swirled or filled, in a hearty roll.", "es": "Masa suave, enrollada o rellena." }, "price": 4.5, "tag": null, "orderable": true },
+        { "id": "guayabas", "name": { "en": "Guayabas (scones)", "es": "Guayabas" }, "desc": { "en": "Scone-style pastry, golden outside and buttery inside.", "es": "Pan estilo scone, dorado por fuera y suave por dentro." }, "price": 2, "tag": null, "orderable": true },
+        { "id": "banana-muffin", "name": { "en": "Banana muffin", "es": "Panqué de plátano" }, "desc": { "en": "Moist banana muffin.", "es": "Panqué de plátano, suave y húmedo." }, "options": [ { "en": "Classic", "es": "Clásico", "price": 3.5 }, { "en": "Sprinkles", "es": "Con chispas", "price": 4 }, { "en": "Pecan", "es": "Con nuez", "price": 4 } ], "tag": null, "orderable": true },
+        { "id": "pan-de-maiz", "name": { "en": "Sweet cornbread", "es": "Pan de maíz" }, "desc": { "en": "Moist, golden sweet cornbread.", "es": "Pan de maíz dulce, húmedo y dorado." }, "price": 3, "tag": null, "orderable": true },
+        { "id": "oreja", "name": { "en": "Orejas (palmiers)", "es": "Orejas" }, "desc": { "en": "Caramelized puff pastry hearts, crisp and golden.", "es": "Hojaldre caramelizado en forma de corazón." }, "price": 2.75, "badge": { "en": "Coming soon", "es": "Muy pronto" }, "tag": null, "orderable": false }
+      ]
+    },
+    {
+      "id": "empanadas",
+      "title": { "en": "Empanadas", "es": "Empanadas" },
+      "note": { "en": "Price per piece", "es": "Precio por pieza" },
+      "items": [
+        { "id": "empanada-pina", "name": { "en": "Fruit empanada", "es": "Empanada de fruta" }, "desc": { "en": "Flaky turnover with pineapple, strawberry or blueberry filling.", "es": "Empanada hojaldrada de piña, fresa o mora azul." }, "price": 2, "tag": null, "orderable": true },
+        { "id": "empanada-camote", "name": { "en": "Sweet potato, pumpkin or jalapeño empanada", "es": "Empanada de camote, calabaza o jalapeño" }, "desc": { "en": "Golden turnover with spiced camote, calabaza or savory jalapeño.", "es": "Empanada dorada de camote, calabaza o jalapeño." }, "price": 2.5, "tag": null, "orderable": true },
+        { "id": "empanada-canela", "name": { "en": "Cinnamon empanada", "es": "Empanada de canela" }, "desc": { "en": "Cinnamon-dusted turnover with cajeta or apple.", "es": "Empanada con canela, rellena de cajeta o manzana." }, "price": 2.5, "tag": null, "orderable": true },
+        { "id": "empanada-pumpkin", "name": { "en": "Pumpkin empanada", "es": "Empanada de calabaza de temporada" }, "desc": { "en": "Autumn-spiced pumpkin filling in a flaky crust.", "es": "Relleno de calabaza con especias de otoño." }, "price": 3.25, "tag": "seasonal", "orderable": true }
+      ]
+    },
+    {
+      "id": "donas",
+      "title": { "en": "Donuts, churros and buñuelos", "es": "Donas, churros y buñuelos" },
+      "note": null,
+      "items": [
+        { "id": "donut", "name": { "en": "Donuts", "es": "Donas" }, "desc": { "en": "Light, fluffy bakery donuts.", "es": "Donas ligeras y esponjosas." }, "options": [ { "en": "Classic", "es": "Clásica", "price": 1.75 }, { "en": "Filled", "es": "Rellena", "price": 3 }, { "en": "Specialty topping", "es": "Con cobertura especial", "price": 3.25 } ], "tag": null, "orderable": true },
+        { "id": "churros", "name": { "en": "Churros", "es": "Churros" }, "desc": { "en": "Crisp outside, tender inside, rolled in cinnamon sugar.", "es": "Crujientes por fuera, suaves por dentro, con canela y azúcar." }, "price": 2, "tag": null, "orderable": true },
+        { "id": "bunuelos", "name": { "en": "Buñuelos de viento", "es": "Buñuelos de viento" }, "desc": { "en": "Thin, crispy rosette buñuelos with cinnamon sugar.", "es": "Buñuelos delgados y crujientes con canela y azúcar." }, "options": [ { "en": "1 piece", "es": "1 pieza", "price": 1.75 }, { "en": "Mini, bag of 8", "es": "Mini, bolsa de 8", "price": 5.99 } ], "tag": null, "orderable": true }
+      ]
+    },
+    {
+      "id": "salado",
+      "title": { "en": "Bread and savory rolls", "es": "Pan salado y rellenos" },
+      "note": null,
+      "items": [
+        { "id": "bolillo", "name": { "en": "Bolillos", "es": "Bolillos" }, "desc": { "en": "Crusty golden Mexican roll, light inside.", "es": "Bolillo de corteza dorada y migajón ligero." }, "options": [ { "en": "1 piece", "es": "1 pieza", "price": 1.75 }, { "en": "6 pieces", "es": "6 piezas", "price": 9 }, { "en": "12 pieces", "es": "12 piezas", "price": 16 } ], "tag": null, "orderable": true },
+        { "id": "telera", "name": { "en": "Teleras", "es": "Teleras" }, "desc": { "en": "Soft oval rolls for tortas.", "es": "Pan ovalado y suave para tortas." }, "price": 1.75, "tag": null, "orderable": true },
+        { "id": "chorizo-bomb", "name": { "en": "Chorizo bomb", "es": "Bomba de chorizo" }, "desc": { "en": "Bolillo stuffed with chorizo, mozzarella, ham and jalapeños. With a small drink: $12.50.", "es": "Bolillo relleno de chorizo, mozzarella, jamón y jalapeño. Con bebida chica: $12.50." }, "price": 9.5, "tag": "favorite", "orderable": true },
+        { "id": "creamy-jalapeno", "name": { "en": "Creamy jalapeño", "es": "Jalapeño cremoso" }, "desc": { "en": "Bolillo stuffed with cream cheese and diced jalapeños. With a small drink: $9.50.", "es": "Bolillo relleno de queso crema y jalapeño. Con bebida chica: $9.50." }, "price": 6, "tag": null, "orderable": true },
+        { "id": "mozzarella-roll", "name": { "en": "Mozzarella roll", "es": "Rol de mozzarella" }, "desc": { "en": "Golden roll stuffed with melty mozzarella.", "es": "Pan dorado relleno de mozzarella." }, "price": 3, "tag": null, "orderable": true },
+        { "id": "pepperoni-roll", "name": { "en": "Pepperoni roll", "es": "Rol de pepperoni" }, "desc": { "en": "Pepperoni and mozzarella, with The Lolita Kick dip.", "es": "Pepperoni y mozzarella, con el dip The Lolita Kick." }, "price": 5.25, "tag": null, "orderable": true },
+        { "id": "philly-roll", "name": { "en": "Philly roll", "es": "Rol philly" }, "desc": { "en": "Savory stuffed roll.", "es": "Pan salado relleno." }, "price": 4, "tag": null, "orderable": true },
+        { "id": "sourdough", "name": { "en": "Sourdough loaf", "es": "Pan de masa madre" }, "desc": { "en": "Made with a 100-year-old starter and organic ingredients. Cheddar jalapeño coming soon.", "es": "Hecho con masa madre de 100 años e ingredientes orgánicos. Pronto: cheddar y jalapeño." }, "options": [ { "en": "Classic", "es": "Clásico", "price": 15 }, { "en": "Rosemary", "es": "Romero", "price": 15 } ], "tag": null, "orderable": true }
+      ]
+    },
+    {
+      "id": "sin-gluten",
+      "title": { "en": "Gluten-free Thursdays", "es": "Jueves sin gluten" },
+      "note": { "en": "Made in a kitchen shared with wheat and tree nuts. Not safe for celiac disease or severe allergies.", "es": "Hecho en una cocina que también usa trigo y nueces. No apto para celíacos ni alergias graves." },
+      "items": [
+        { "id": "gf-cookie", "name": { "en": "Gluten-free chocolate chip cookie", "es": "Galleta sin gluten de chispas" }, "desc": { "en": "Rich, chewy and baked fresh on Thursdays.", "es": "Suave y con mucho chocolate, horneada los jueves." }, "options": [ { "en": "1 cookie", "es": "1 galleta", "price": 4 }, { "en": "6 cookies", "es": "6 galletas", "price": 22 }, { "en": "12 cookies", "es": "12 galletas", "price": 42 } ], "badge": { "en": "Thursdays only", "es": "Solo jueves" }, "tag": null, "orderable": true },
+        { "id": "cloud-cake", "name": { "en": "Lolita Cloud Cake (gluten-free)", "es": "Lolita Cloud Cake (sin gluten)" }, "desc": { "en": "Light, airy cloud cake, plain or stuffed.", "es": "Pan ligero y esponjoso, sencillo o relleno." }, "options": [ { "en": "Classic", "es": "Clásico", "price": 6 }, { "en": "Stuffed with fruit", "es": "Relleno de fruta", "price": 6.75 }, { "en": "Stuffed with meat", "es": "Relleno de carne", "price": 7.5 } ], "badge": { "en": "Thursdays only", "es": "Solo jueves" }, "tag": null, "orderable": true }
+      ]
+    },
+    {
+      "id": "boda",
+      "title": { "en": "Wedding breads", "es": "Pan de boda" },
+      "note": { "en": "For weddings and special occasions", "es": "Para bodas y ocasiones especiales" },
+      "items": [
+        { "id": "boda-canacuas", "name": { "en": "Canacuas", "es": "Canacuas" }, "desc": { "en": "Michoacán-style ceremonial wedding bread.", "es": "Pan ceremonial de boda estilo Michoacán." }, "price": 4.5, "tag": null, "orderable": true },
+        { "id": "boda-monas", "name": { "en": "Monas", "es": "Monas" }, "desc": { "en": "Figure-shaped wedding bread, soft and gently sweet.", "es": "Pan de boda en forma de muñeca, suave y poco dulce." }, "price": 4, "tag": null, "orderable": true },
+        { "id": "boda-toritos", "name": { "en": "Toritos", "es": "Toritos" }, "desc": { "en": "Bull-shaped wedding bread baked golden.", "es": "Pan de boda en forma de torito, bien dorado." }, "price": 4, "tag": null, "orderable": true }
       ]
     },
     {
       "id": "postres",
       "title": { "en": "Cakes and desserts", "es": "Pasteles y postres" },
-      "note": { "en": "By the slice or whole", "es": "Por rebanada o entero" },
+      "note": { "en": "Whole cakes by size, or by the slice", "es": "Pasteles enteros por tamaño o por rebanada" },
       "items": [
-        { "id": "tres-leches-slice", "name": { "en": "Tres leches, slice", "es": "Tres leches, rebanada" }, "desc": { "en": "Sponge cake soaked in three milks, topped with whipped cream.", "es": "Pan esponjoso bañado en tres leches con crema batida." }, "price": 4.5, "tag": null, "orderable": true },
-        { "id": "flan", "name": { "en": "Flan", "es": "Flan" }, "desc": { "en": "Silky caramel custard.", "es": "Flan napolitano con caramelo." }, "price": 4.0, "tag": null, "orderable": true },
-        { "id": "party-cake", "name": { "en": "Celebration cake", "es": "Pastel para fiesta" }, "desc": { "en": "Whole tres leches or decorated cake for birthdays and parties. Tell us the size and flavor in your notes.", "es": "Pastel entero de tres leches o decorado para cumpleaños y fiestas. Indica tamaño y sabor en las notas." }, "price": null, "tag": null, "orderable": true }
+        { "id": "tres-leches-cake", "name": { "en": "Tres leches cake (whole)", "es": "Pastel de tres leches (entero)" }, "desc": { "en": "Sponge cake soaked in three milks. Pick the size; tell us the flavor and message in your notes.", "es": "Pan bañado en tres leches. Elige el tamaño y escribe el sabor y el mensaje en las notas." }, "options": [ { "en": "4 in", "es": "4 in", "price": 20 }, { "en": "8 in", "es": "8 in", "price": 35 }, { "en": "10 in", "es": "10 in", "price": 45 }, { "en": "12 in", "es": "12 in", "price": 60 }, { "en": "14 in", "es": "14 in", "price": 75 } ], "tag": "favorite", "orderable": true },
+        { "id": "tres-leches-slice", "name": { "en": "Tres leches, by the slice", "es": "Tres leches por rebanada" }, "desc": { "en": "Our tres leches in seven flavors.", "es": "Nuestro tres leches en siete sabores." }, "options": [ { "en": "Berry", "es": "Frutos rojos", "price": 6.25 }, { "en": "Strawberry shortcake", "es": "Fresa", "price": 7.25 }, { "en": "Oreo", "es": "Oreo", "price": 8 }, { "en": "Mazapán", "es": "Mazapán", "price": 8 }, { "en": "Mocha chocolate", "es": "Moka chocolate", "price": 8.5 }, { "en": "S'mores", "es": "S'mores", "price": 8.5 }, { "en": "Biscoff", "es": "Biscoff", "price": 8.5 } ], "tag": null, "orderable": true },
+        { "id": "party-cake", "name": { "en": "Custom decorated cake", "es": "Pastel decorado a tu gusto" }, "desc": { "en": "Birthdays, baptisms, weddings. Tell us the date, size and design in your notes.", "es": "Cumpleaños, bautizos, bodas. Escribe la fecha, el tamaño y el diseño en las notas." }, "price": null, "tag": null, "orderable": true },
+        { "id": "flan", "name": { "en": "Flan", "es": "Flan" }, "desc": { "en": "Silky caramel custard.", "es": "Flan napolitano con caramelo." }, "options": [ { "en": "Slice", "es": "Rebanada", "price": 4.75 }, { "en": "Whole", "es": "Entero", "price": 35 } ], "tag": null, "orderable": true },
+        { "id": "chocoflan", "name": { "en": "Chocoflan", "es": "Chocoflan" }, "desc": { "en": "Chocolate cake and flan in one.", "es": "Pastel de chocolate y flan en uno." }, "options": [ { "en": "Slice", "es": "Rebanada", "price": 7 }, { "en": "Whole", "es": "Entero", "price": 45 } ], "tag": null, "orderable": true },
+        { "id": "tiramisu", "name": { "en": "Tiramisu", "es": "Tiramisú" }, "desc": { "en": "Coffee-soaked layers with mascarpone cream.", "es": "Capas con café y crema de mascarpone." }, "options": [ { "en": "Slice", "es": "Rebanada", "price": 8.5 }, { "en": "Whole cake", "es": "Pastel entero", "price": 45 } ], "tag": null, "orderable": true },
+        { "id": "churro-cheesecake", "name": { "en": "Churro cheesecake", "es": "Cheesecake de churro" }, "desc": { "en": "Creamy cheesecake with cinnamon-sugar churro crust.", "es": "Cheesecake cremoso con costra de churro y canela." }, "price": 8.5, "tag": null, "orderable": true },
+        { "id": "banana-pudding", "name": { "en": "Banana pudding", "es": "Pudín de plátano" }, "desc": { "en": "Layers of vanilla pudding, banana and cookies.", "es": "Capas de pudín de vainilla, plátano y galleta." }, "price": 8, "tag": null, "orderable": true },
+        { "id": "gelatina", "name": { "en": "Gelatina", "es": "Gelatina" }, "desc": { "en": "Classic Mexican gelatin dessert.", "es": "Gelatina clásica." }, "price": 3.25, "tag": null, "orderable": true }
+      ]
+    },
+    {
+      "id": "tamales",
+      "title": { "en": "Tamales", "es": "Tamales" },
+      "note": null,
+      "items": [
+        { "id": "tamales", "name": { "en": "Tamales", "es": "Tamales" }, "desc": { "en": "Homemade tamales. Ask for today's flavors.", "es": "Tamales caseros. Pregunta por los sabores del día." }, "options": [ { "en": "1 tamal", "es": "1 tamal", "price": 2.99 }, { "en": "Half dozen", "es": "Media docena", "price": 16 }, { "en": "Dozen", "es": "Docena", "price": 30 } ], "tag": null, "orderable": true }
       ]
     },
     {
       "id": "temporada",
-      "title": { "en": "Seasonal", "es": "De temporada" },
-      "note": { "en": "While the season lasts", "es": "Mientras dure la temporada" },
+      "title": { "en": "Seasonal and special orders", "es": "De temporada y por encargo" },
+      "note": { "en": "Order ahead", "es": "Encárgalo con tiempo" },
       "items": [
-        { "id": "pan-de-muerto", "name": { "en": "Pan de muerto", "es": "Pan de muerto" }, "desc": { "en": "Orange-blossom sweet bread dusted with sugar, for Día de Muertos.", "es": "Pan con azahar y azúcar para Día de Muertos." }, "price": 4.0, "tag": "seasonal", "orderable": true },
-        { "id": "rosca", "name": { "en": "Rosca de Reyes", "es": "Rosca de Reyes" }, "desc": { "en": "King's cake ring for January 6. Best ordered ahead.", "es": "Rosca para el 6 de enero. Mejor apártala con tiempo." }, "price": null, "tag": "seasonal", "orderable": true }
+        { "id": "rosca", "name": { "en": "Rosca de Reyes", "es": "Rosca de Reyes" }, "desc": { "en": "Festive king's cake ring for January 6.", "es": "Rosca para el 6 de enero." }, "options": [ { "en": "Small", "es": "Chica", "price": 20 }, { "en": "Medium", "es": "Mediana", "price": 25 }, { "en": "Large", "es": "Grande", "price": 40 }, { "en": "XL", "es": "Extra grande", "price": 55 } ], "tag": "seasonal", "orderable": true },
+        { "id": "pan-de-muerto", "name": { "en": "Pan de muerto", "es": "Pan de muerto" }, "desc": { "en": "Día de Muertos sweet bread with bone-shaped decorations and sugar.", "es": "Pan de muerto con huesitos y azúcar." }, "options": [ { "en": "Regular", "es": "Normal", "price": 3.5 }, { "en": "Large", "es": "Grande", "price": 4.5 }, { "en": "6 minis", "es": "6 minis", "price": 6 } ], "badge": { "en": "Oct 19 – Nov 6", "es": "19 oct – 6 nov" }, "tag": "seasonal", "orderable": true },
+        { "id": "capirotada", "name": { "en": "Capirotada (bread pudding)", "es": "Capirotada" }, "desc": { "en": "Toasted bread with piloncillo syrup and spices.", "es": "Pan tostado con miel de piloncillo y especias." }, "price": 6.5, "badge": { "en": "Holy Week", "es": "Semana Santa" }, "tag": "seasonal", "orderable": true },
+        { "id": "carrot-muffin", "name": { "en": "Carrot muffins", "es": "Panqué de zanahoria" }, "desc": { "en": "Spiced muffins with grated carrot.", "es": "Panqué con especias y zanahoria rallada." }, "price": 4, "badge": { "en": "October – December", "es": "Octubre a diciembre" }, "tag": "seasonal", "orderable": true },
+        { "id": "pumpkin-pie", "name": { "en": "Pumpkin pie", "es": "Pay de calabaza" }, "desc": { "en": "Spiced pumpkin custard in a flaky crust.", "es": "Crema de calabaza con especias en costra hojaldrada." }, "price": 3, "tag": "seasonal", "orderable": true }
       ]
     }
   ],
@@ -62,28 +173,51 @@
   "coffee": [
     {
       "id": "hot",
-      "title": { "en": "Hot coffee", "es": "Café caliente" },
-      "note": { "en": "12 oz", "es": "12 oz" },
+      "title": { "en": "Hot drinks", "es": "Bebidas calientes" },
+      "note": null,
       "items": [
-        { "id": "cafe-de-olla", "name": { "en": "Café de olla", "es": "Café de olla" }, "desc": { "en": "Coffee simmered with cinnamon and piloncillo.", "es": "Café hervido con canela y piloncillo." }, "price": 3.25, "tag": null, "orderable": true },
-        { "id": "americano", "name": { "en": "Americano", "es": "Americano" }, "desc": { "en": "Espresso and hot water.", "es": "Espresso con agua caliente." }, "price": 2.75, "tag": null, "orderable": true },
-        { "id": "latte", "name": { "en": "Latte", "es": "Latte" }, "desc": { "en": "Espresso with steamed milk.", "es": "Espresso con leche vaporizada." }, "price": 4.25, "tag": null, "orderable": true },
-        { "id": "cajeta-latte", "name": { "en": "Cajeta latte", "es": "Latte de cajeta" }, "desc": { "en": "Espresso, steamed milk and goat-milk caramel.", "es": "Espresso, leche vaporizada y cajeta." }, "price": 4.95, "tag": null, "orderable": true },
-        { "id": "mocha-mexicano", "name": { "en": "Mexican mocha", "es": "Moka mexicano" }, "desc": { "en": "Chocolate, cinnamon and a hint of chile.", "es": "Chocolate, canela y un toque de chile." }, "price": 4.75, "tag": null, "orderable": true },
-        { "id": "chocolate", "name": { "en": "Mexican hot chocolate", "es": "Chocolate caliente" }, "desc": { "en": "Stone-ground chocolate whisked with cinnamon.", "es": "Chocolate de mesa batido con canela." }, "price": 3.5, "tag": null, "orderable": true },
-        { "id": "champurrado", "name": { "en": "Champurrado", "es": "Champurrado" }, "desc": { "en": "Thick, warm chocolate atole made with masa.", "es": "Atole espeso de chocolate y masa." }, "price": 3.5, "tag": "seasonal", "orderable": true }
+        { "id": "coffee", "name": { "en": "Coffee", "es": "Café" }, "desc": { "en": "Fresh brewed coffee.", "es": "Café recién hecho." }, "options": [ { "en": "Small", "es": "Chico", "price": 2.75 }, { "en": "Large", "es": "Grande", "price": 3.75 } ], "tag": null, "orderable": true },
+        { "id": "cafe-con-leche", "name": { "en": "Café con leche", "es": "Café con leche" }, "desc": { "en": "Coffee with steamed milk.", "es": "Café con leche caliente." }, "options": [ { "en": "Small", "es": "Chico", "price": 5.25 }, { "en": "Large", "es": "Grande", "price": 6 } ], "tag": "favorite", "orderable": true },
+        { "id": "tea-latte", "name": { "en": "Tea latte", "es": "Té latte" }, "desc": { "en": "Tea with steamed milk.", "es": "Té con leche caliente." }, "price": 4.75, "tag": null, "orderable": true },
+        { "id": "chocolate", "name": { "en": "Mexican hot chocolate", "es": "Chocolate caliente" }, "desc": { "en": "Abuelita or Moctezuma chocolate.", "es": "Chocolate Abuelita o Moctezuma." }, "options": [ { "en": "Small", "es": "Chico", "price": 3.75 }, { "en": "Large", "es": "Grande", "price": 4.75 } ], "tag": null, "orderable": true },
+        { "id": "champurrado", "name": { "en": "Champurrado", "es": "Champurrado" }, "desc": { "en": "Thick, warm chocolate atole.", "es": "Atole espeso de chocolate." }, "options": [ { "en": "Small", "es": "Chico", "price": 4.75 }, { "en": "Large", "es": "Grande", "price": 5.75 } ], "tag": null, "orderable": true },
+        { "id": "atole", "name": { "en": "Atole", "es": "Atole" }, "desc": { "en": "Warm, comforting corn drink.", "es": "Bebida caliente de maíz." }, "price": 4.75, "tag": null, "orderable": true }
       ]
     },
     {
       "id": "cold",
       "title": { "en": "Cold drinks", "es": "Bebidas frías" },
-      "note": { "en": "16 oz", "es": "16 oz" },
+      "note": null,
       "items": [
-        { "id": "horchata-latte", "name": { "en": "Iced horchata latte", "es": "Latte de horchata frío" }, "desc": { "en": "Espresso over cinnamon rice horchata.", "es": "Espresso sobre horchata de arroz con canela." }, "price": 5.25, "tag": null, "orderable": true },
-        { "id": "horchata", "name": { "en": "Horchata", "es": "Horchata" }, "desc": { "en": "Rice drink with cinnamon and vanilla.", "es": "Agua de arroz con canela y vainilla." }, "price": 3.5, "tag": null, "orderable": true },
-        { "id": "agua-fresca", "name": { "en": "Agua fresca of the day", "es": "Agua fresca del día" }, "desc": { "en": "Ask for today's flavor: jamaica, tamarind, pineapple and more.", "es": "Pregunta por el sabor del día: jamaica, tamarindo, piña y más." }, "price": 3.0, "tag": null, "orderable": true },
-        { "id": "limonada", "name": { "en": "Lemonade", "es": "Limonada" }, "desc": { "en": "Fresh-squeezed and lightly sweet.", "es": "Recién exprimida y ligeramente dulce." }, "price": 3.0, "tag": null, "orderable": true },
-        { "id": "jugo-naranja", "name": { "en": "Orange juice", "es": "Jugo de naranja" }, "desc": { "en": "Fresh-squeezed.", "es": "Recién exprimido." }, "price": 3.5, "tag": null, "orderable": true }
+        { "id": "lolita-chilled", "name": { "en": "Lolita Chilled (café helado)", "es": "Lolita Chilled (café helado)" }, "desc": { "en": "Our house iced coffee.", "es": "Nuestro café helado de la casa." }, "options": [ { "en": "Small", "es": "Chico", "price": 6 }, { "en": "Large", "es": "Grande", "price": 7 } ], "tag": "favorite", "orderable": true },
+        { "id": "iced-coffee", "name": { "en": "Iced brewed coffee", "es": "Café frío" }, "desc": { "en": "Brewed coffee over ice.", "es": "Café recién hecho con hielo." }, "price": 4.25, "tag": null, "orderable": true },
+        { "id": "agua-fresca", "name": { "en": "Aguas frescas", "es": "Aguas frescas" }, "desc": { "en": "Ask for today's flavors.", "es": "Pregunta por los sabores del día." }, "options": [ { "en": "Small", "es": "Chica", "price": 3.5 }, { "en": "Large", "es": "Grande", "price": 4.25 } ], "tag": null, "orderable": true },
+        { "id": "limonada", "name": { "en": "Lemonade", "es": "Limonada" }, "desc": { "en": "Cold and refreshing.", "es": "Fría y refrescante." }, "options": [ { "en": "Small", "es": "Chica", "price": 4.95 }, { "en": "Large", "es": "Grande", "price": 5.95 } ], "tag": null, "orderable": true },
+        { "id": "jugo-naranja", "name": { "en": "Orange juice", "es": "Jugo de naranja" }, "desc": { "en": "Fresh orange juice.", "es": "Jugo de naranja." }, "options": [ { "en": "Small", "es": "Chico", "price": 8 }, { "en": "Large", "es": "Grande", "price": 12 } ], "tag": null, "orderable": true },
+        { "id": "sago", "name": { "en": "Sago", "es": "Sago" }, "desc": { "en": "Ask us about it at the counter.", "es": "Pregúntanos en el mostrador." }, "price": 8.75, "tag": null, "orderable": true }
+      ]
+    },
+    {
+      "id": "bottled",
+      "title": { "en": "Sodas and bottled drinks", "es": "Refrescos y bebidas embotelladas" },
+      "note": null,
+      "items": [
+        { "id": "jarritos", "name": { "en": "Jarritos", "es": "Jarritos" }, "desc": { "en": "Mexican fruit sodas.", "es": "Refrescos mexicanos de sabores." }, "price": 1.75, "tag": null, "orderable": true },
+        { "id": "glass-soda", "name": { "en": "Glass-bottle soda", "es": "Refresco de vidrio" }, "desc": { "en": "Sodas in glass bottles.", "es": "Refrescos en botella de vidrio." }, "price": 2.75, "tag": null, "orderable": true },
+        { "id": "bottle-soda", "name": { "en": "Plastic-bottle soda", "es": "Refresco de botella" }, "desc": { "en": "Sodas in plastic bottles.", "es": "Refrescos en botella de plástico." }, "price": 2.25, "tag": null, "orderable": true },
+        { "id": "can-soda", "name": { "en": "Canned soda", "es": "Refresco de lata" }, "desc": { "en": "Cold canned sodas.", "es": "Refrescos de lata fríos." }, "price": 1, "tag": null, "orderable": true },
+        { "id": "water", "name": { "en": "Water", "es": "Agua" }, "desc": { "en": "Bottled water. Fiji: $2.50.", "es": "Agua embotellada. Fiji: $2.50." }, "price": 1, "tag": null, "orderable": true },
+        { "id": "gatorade", "name": { "en": "Gatorade", "es": "Gatorade" }, "desc": { "en": "Assorted flavors.", "es": "Varios sabores." }, "price": 2.5, "tag": null, "orderable": true },
+        { "id": "arizona", "name": { "en": "Arizona tea", "es": "Té Arizona" }, "desc": { "en": "Canned iced tea.", "es": "Té helado en lata." }, "price": 0.99, "tag": null, "orderable": true }
+      ]
+    },
+    {
+      "id": "take-home",
+      "title": { "en": "Coffee to take home", "es": "Café para llevar a casa" },
+      "note": null,
+      "items": [
+        { "id": "cafe-de-olla-bag", "name": { "en": "Café de olla, bag", "es": "Café de olla, bolsa" }, "desc": { "en": "Café de olla to brew at home.", "es": "Café de olla para preparar en casa." }, "price": 13, "tag": null, "orderable": true },
+        { "id": "nescafe-de-olla", "name": { "en": "Nescafé de olla", "es": "Nescafé de olla" }, "desc": { "en": "Instant café de olla.", "es": "Café de olla instantáneo." }, "price": 10, "tag": null, "orderable": true }
       ]
     }
   ],
@@ -92,27 +226,34 @@
     {
       "id": "featured",
       "title": { "en": "In the shop now", "es": "Ahora en la tienda" },
-      "note": { "en": "Sizes and colors vary", "es": "Tallas y colores varían" },
+      "note": { "en": "Sizes and colors vary. Ask for prices on blouses, dresses and hats.", "es": "Tallas y colores varían. Pregunta el precio de blusas, vestidos y sombreros." },
       "items": [
-        { "id": "blusa-rosas", "name": { "en": "Embroidered rose blouse", "es": "Blusa bordada de rosas" }, "desc": { "en": "White cotton blouse with red roses embroidered on the yoke.", "es": "Blusa de algodón blanca con rosas rojas bordadas." }, "price": 45, "fromPrice": true, "tag": null, "image": "assets/img/catalog/blouse", "alt": { "en": "White blouse with red embroidered roses", "es": "Blusa blanca con rosas rojas bordadas" }, "orderable": true, "sizes": { "en": ["S", "M", "L", "XL"], "es": ["CH", "M", "G", "XG"] } },
-        { "id": "vestido-bordado", "name": { "en": "Embroidered dress", "es": "Vestido bordado" }, "desc": { "en": "Turquoise dress with floral embroidery and a woven yellow sash.", "es": "Vestido turquesa con flores bordadas y faja amarilla." }, "price": 65, "fromPrice": true, "tag": null, "image": "assets/img/catalog/dress", "alt": { "en": "Turquoise embroidered dress with a yellow sash", "es": "Vestido turquesa bordado con faja amarilla" }, "orderable": true, "sizes": { "en": ["S", "M", "L", "XL"], "es": ["CH", "M", "G", "XG"] } },
-        { "id": "blusa-faja", "name": { "en": "Blouse with faja", "es": "Blusa con faja" }, "desc": { "en": "Long-sleeve blouse with a flowered neckline and bright faja belt.", "es": "Blusa de manga larga con cuello de flores y faja de color." }, "price": 55, "fromPrice": true, "tag": null, "image": "assets/img/catalog/huipil", "alt": { "en": "White blouse with a flower-embroidered neckline and orange sash", "es": "Blusa blanca con cuello bordado de flores y faja naranja" }, "orderable": true, "sizes": { "en": ["S", "M", "L", "XL"], "es": ["CH", "M", "G", "XG"] } },
-        { "id": "sombrero", "name": { "en": "Palm hat", "es": "Sombrero de palma" }, "desc": { "en": "Woven palm hat with a ribbon band and bow.", "es": "Sombrero tejido de palma con listón y moño." }, "price": 25, "fromPrice": false, "tag": null, "image": "assets/img/catalog/hat", "alt": { "en": "Woven palm hat with an orange ribbon", "es": "Sombrero de palma con listón naranja" }, "orderable": true },
-        { "id": "bolsa-mercado", "name": { "en": "Mercado bag", "es": "Bolsa de mercado" }, "desc": { "en": "Big, light woven tote in bright plaid. Made to carry everything.", "es": "Bolsa tejida grande y ligera en cuadros de color." }, "price": 18, "fromPrice": false, "tag": null, "image": "assets/img/catalog/mercado-bag", "alt": { "en": "Blue and pink plaid woven mercado bag", "es": "Bolsa de mercado tejida en cuadros azul y rosa" }, "orderable": true },
-        { "id": "bolsa-mediana", "name": { "en": "Mercado tote, red", "es": "Bolsa de mercado roja" }, "desc": { "en": "Medium woven tote with sturdy handles.", "es": "Bolsa tejida mediana con asas resistentes." }, "price": 15, "fromPrice": false, "tag": null, "image": "assets/img/catalog/red-bag", "alt": { "en": "Red woven mercado tote with green handles", "es": "Bolsa de mercado roja con asas verdes" }, "orderable": true }
+        { "id": "blusa-rosas", "name": { "en": "Embroidered rose blouse", "es": "Blusa bordada de rosas" }, "desc": { "en": "White cotton blouse with red roses embroidered on the yoke.", "es": "Blusa de algodón blanca con rosas rojas bordadas." }, "price": null, "tag": null, "image": "assets/img/catalog/blouse", "alt": { "en": "White blouse with red embroidered roses", "es": "Blusa blanca con rosas rojas bordadas" }, "orderable": true, "sizes": { "en": ["S", "M", "L", "XL"], "es": ["CH", "M", "G", "XG"] } },
+        { "id": "vestido-bordado", "name": { "en": "Embroidered dress", "es": "Vestido bordado" }, "desc": { "en": "Turquoise dress with floral embroidery and a woven yellow sash.", "es": "Vestido turquesa con flores bordadas y faja amarilla." }, "price": null, "tag": null, "image": "assets/img/catalog/dress", "alt": { "en": "Turquoise embroidered dress with a yellow sash", "es": "Vestido turquesa bordado con faja amarilla" }, "orderable": true, "sizes": { "en": ["S", "M", "L", "XL"], "es": ["CH", "M", "G", "XG"] } },
+        { "id": "blusa-faja", "name": { "en": "Blouse with faja", "es": "Blusa con faja" }, "desc": { "en": "Long-sleeve blouse with a flowered neckline and bright faja belt.", "es": "Blusa de manga larga con cuello de flores y faja de color." }, "price": null, "tag": null, "image": "assets/img/catalog/huipil", "alt": { "en": "White blouse with a flower-embroidered neckline and orange sash", "es": "Blusa blanca con cuello bordado de flores y faja naranja" }, "orderable": true, "sizes": { "en": ["S", "M", "L", "XL"], "es": ["CH", "M", "G", "XG"] } },
+        { "id": "sombrero", "name": { "en": "Palm hat", "es": "Sombrero de palma" }, "desc": { "en": "Woven palm hat with a ribbon band and bow.", "es": "Sombrero tejido de palma con listón y moño." }, "price": null, "tag": null, "image": "assets/img/catalog/hat", "alt": { "en": "Woven palm hat with an orange ribbon", "es": "Sombrero de palma con listón naranja" }, "orderable": true },
+        { "id": "bolsa-mercado", "name": { "en": "Mercado bag", "es": "Bolsa de mercado" }, "desc": { "en": "Light woven tote in bright plaid.", "es": "Bolsa tejida ligera en cuadros de color." }, "options": [ { "en": "Small", "es": "Chica", "price": 12 }, { "en": "Medium", "es": "Mediana", "price": 18 } ], "tag": null, "image": "assets/img/catalog/mercado-bag", "alt": { "en": "Blue and pink plaid woven mercado bag", "es": "Bolsa de mercado tejida en cuadros azul y rosa" }, "orderable": true },
+        { "id": "bolsa-mediana", "name": { "en": "Mercado tote, red", "es": "Bolsa de mercado roja" }, "desc": { "en": "Woven tote with sturdy handles.", "es": "Bolsa tejida con asas resistentes." }, "options": [ { "en": "Small", "es": "Chica", "price": 12 }, { "en": "Medium", "es": "Mediana", "price": 18 } ], "tag": null, "image": "assets/img/catalog/red-bag", "alt": { "en": "Red woven mercado tote with green handles", "es": "Bolsa de mercado roja con asas verdes" }, "orderable": true }
       ]
     },
     {
       "id": "also",
-      "title": { "en": "Also in store", "es": "También en tienda" },
+      "title": { "en": "Also in the shop", "es": "También en la tienda" },
       "note": null,
       "items": [
-        { "id": "huipiles", "name": { "en": "Huipiles", "es": "Huipiles" } },
-        { "id": "rebozos", "name": { "en": "Rebozos", "es": "Rebozos" } },
-        { "id": "guayaberas", "name": { "en": "Guayaberas", "es": "Guayaberas" } },
-        { "id": "ninas", "name": { "en": "Girls' dresses", "es": "Vestidos para niña" } },
-        { "id": "fajas", "name": { "en": "Fajas and hair ribbons", "es": "Fajas y listones" } },
-        { "id": "servilletas", "name": { "en": "Embroidered napkins", "es": "Servilletas bordadas" } }
+        { "id": "rebozo-estambre", "name": { "en": "Rebozo, yarn", "es": "Rebozo de estambre" }, "price": 20 },
+        { "id": "rebozo-rayado", "name": { "en": "Rebozo, striped", "es": "Rebozo rayado" }, "price": 25 },
+        { "id": "rebozo-seda", "name": { "en": "Rebozo, silk", "es": "Rebozo de seda" }, "price": 30 },
+        { "id": "rebozo-nino", "name": { "en": "Kids' rebozo", "es": "Rebozo de niño" }, "price": 5, "fromPrice": true },
+        { "id": "faja-bordada", "name": { "en": "Embroidered faja", "es": "Faja bordada" }, "price": 16 },
+        { "id": "faja-lisa", "name": { "en": "Plain faja", "es": "Faja lisa" }, "price": 12 },
+        { "id": "camisa-hombre", "name": { "en": "Men's shirt", "es": "Camisa de hombre" }, "price": 30 },
+        { "id": "camisa-manta", "name": { "en": "Men's manta shirt", "es": "Camisa de manta" }, "price": 35 },
+        { "id": "camisa-nino", "name": { "en": "Boys' shirt", "es": "Camisa de niño" }, "price": 12, "fromPrice": true },
+        { "id": "listones", "name": { "en": "Ribbons", "es": "Listones" }, "price": 1 },
+        { "id": "cordones", "name": { "en": "Hair cords", "es": "Cordones" }, "price": 0.75, "fromPrice": true },
+        { "id": "macetas", "name": { "en": "Clay planters", "es": "Macetas" }, "price": 15 },
+        { "id": "munecas", "name": { "en": "Dolls", "es": "Muñecas" }, "price": 15 }
       ]
     }
   ]

@@ -5,7 +5,7 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Lolita Bakery · Mexican bakery, coffee and clothing in Cornelia, GA</title>
-  <meta name="description" content="Pan dulce baked fresh every day from Grandma&#x27;s recipes, café de olla and horchata lattes, and traditional Mexican clothing. 1275 Level Grove Rd, Cornelia, GA.">
+  <meta name="description" content="Pan dulce baked fresh every day from Grandma&#x27;s recipes, tres leches cakes, tamales, café con leche and traditional Mexican clothing. Order for pickup or delivery. 1275 Level Grove Rd, Cornelia, GA.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -36,7 +36,7 @@
 
 </head>
 <body id="top">
-  <div class="preview-note" role="note"><span data-i18n="preview.note">Preview: menu and prices are samples</span></div>
+  <div class="preview-note" role="note"><span data-i18n="preview.note">Preview: not the live website yet</span></div>
   <a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
 
   <!-- ================= HEADER ================= -->
@@ -90,9 +90,13 @@
         </h1>
         <p class="hero__lead" data-i18n="hero.lead">Grandma's recipes, baked fresh every day. A bakery, a coffee bar and a clothing shop under one roof.</p>
         <div class="hero__actions">
-          <a class="btn btn--primary" href="#bakery-menu" data-preorder-start>
+          <a class="btn btn--primary" href="#bakery-menu" data-preorder-start data-preorder-only>
             <svg class="btn__icon" aria-hidden="true"><use href="assets/img/sprite.svg#i-box"/></svg>
-            <span data-i18n="hero.preorder">Pre-order pan dulce</span>
+            <span data-i18n="hero.preorder">Order for pickup or delivery</span>
+          </a>
+          <a class="btn btn--primary" href="#bakery-menu" data-online-only hidden>
+            <svg class="btn__icon" aria-hidden="true"><use href="assets/img/sprite.svg#i-bag"/></svg>
+            <span data-online-label>Order and pay online</span>
           </a>
           <a class="btn btn--ghost" data-info-href="directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=1275+Level+Grove+Rd%2C+Ste+153%2C+Cornelia%2C+GA+30531" target="_blank" rel="noopener">
             <svg class="btn__icon" aria-hidden="true"><use href="assets/img/sprite.svg#i-pin"/></svg>
@@ -100,8 +104,8 @@
           </a>
         </div>
         <p class="hero__contact">
-          <svg aria-hidden="true"><use href="assets/img/sprite.svg#i-mail"/></svg>
-          <a data-info-href="mailto" data-info="email" href="mailto:freshfromlolita@gmail.com">freshfromlolita@gmail.com</a>
+          <span class="hero__contact-item" data-info-row="phone"><svg aria-hidden="true"><use href="assets/img/sprite.svg#i-phone"/></svg><a data-info-href="tel" data-info="phone" href="tel:+17623848078">(762) 384-8078</a></span>
+          <span class="hero__contact-item"><svg aria-hidden="true"><use href="assets/img/sprite.svg#i-mail"/></svg><a data-info-href="mailto" data-info="email" href="mailto:freshfromlolita@gmail.com">freshfromlolita@gmail.com</a></span>
         </p>
       </div>
 
@@ -123,7 +127,7 @@
                 <img src="assets/img/door-coffee.webp" width="480" height="640" alt="" data-preview="coffee">
               </span>
               <span class="door__name" data-i18n="nav.coffee">Coffee</span>
-              <span class="door__sub" data-i18n="hero.coffeeSub">Café de olla and lattes</span>
+              <span class="door__sub" data-i18n="hero.coffeeSub">Café con leche and aguas frescas</span>
             </a>
           </li>
           <li class="door door--clothing" style="--i:2">
@@ -165,7 +169,7 @@
           <header class="showcase">
             <p class="label" data-i18n="bakery.label">Bakery</p>
             <h2 class="showcase__title" id="bakery-title" data-i18n="bakery.title">Pan dulce, fresh from our ovens</h2>
-            <p class="showcase__text" data-i18n="bakery.text">Conchas, cuernos, orejas and more, baked fresh every day from Grandma's recipes. Pick your favorites from the case, or pre-order a box and we'll have it ready.</p>
+            <p class="showcase__text" data-i18n="bakery.text">Conchas, empanadas, cinnamon rolls, bolillos and more, baked fresh every day from Grandma's recipes. Pick your favorites from the case, or order ahead for pickup or delivery.</p>
             <a class="jump" href="#bakery-menu">
               <span data-i18n="common.seeMenu">See the menu</span>
               <svg aria-hidden="true"><use href="assets/img/sprite.svg#i-arrow-down"/></svg>
@@ -179,8 +183,14 @@
             <h3 class="menu-title" data-i18n="bakery.menuTitle">Bakery menu</h3>
             <p class="preorder-hint" data-preorder-only>
               <svg aria-hidden="true"><use href="assets/img/sprite.svg#i-box"/></svg>
-              <span data-i18n="bakery.preorderHint">Pre-order for pickup: tap + on any item, then open your cart to choose a pickup day.</span>
+              <span data-i18n="bakery.preorderHint">Order ahead: tap + on any item, then open your cart to choose pickup or delivery and a day.</span>
             </p>
+            <a class="online-link" href="#" data-online-only hidden><svg aria-hidden="true"><use href="assets/img/sprite.svg#i-bag"/></svg><span data-online-label>Order and pay online</span></a>
+            <section class="today" data-today hidden aria-labelledby="today-title">
+              <h4 class="today__title" id="today-title"><svg aria-hidden="true"><use href="assets/img/sprite.svg#i-sun"/></svg><span data-i18n="today.title">In the case today</span></h4>
+              <p class="today__note" data-today-note></p>
+              <ul class="today__list" data-today-list></ul>
+            </section>
             <div class="menu" data-menu="bakery"></div>
           </div>
         </div>
@@ -195,11 +205,11 @@
             <h3 class="celebrate__title" id="cakes-title" data-i18n="cakes.title">Cakes for every celebration</h3>
           </div>
           <div>
-            <p class="celebrate__text" data-i18n="cakes.text">Birthday and baptism cakes, cinnamon roll towers, tuxedo conchas and whole dessert tables. Tell us the date, the size and the flavor, and we'll bake it for your party.</p>
+            <p class="celebrate__text" data-i18n="cakes.text">Tres leches cakes from 4 to 14 inches, birthday and baptism cakes, cinnamon roll towers, tuxedo conchas and whole dessert tables. Order ahead and tell us the date, the size and the flavor.</p>
             <div class="celebrate__actions">
               <button type="button" class="btn btn--primary" data-cake-order data-preorder-only>
                 <svg class="btn__icon" aria-hidden="true"><use href="assets/img/sprite.svg#i-box"/></svg>
-                <span data-i18n="cakes.order">Order a cake</span>
+                <span data-i18n="cakes.order">See cakes and sizes</span>
               </button>
               <a class="btn btn--ghost" data-info-href="mailto" href="mailto:freshfromlolita@gmail.com">
                 <svg class="btn__icon" aria-hidden="true"><use href="assets/img/sprite.svg#i-mail"/></svg>
@@ -242,8 +252,8 @@
         <div class="area__body">
           <header class="showcase">
             <p class="label" data-i18n="coffee.label">Coffee</p>
-            <h2 class="showcase__title" id="coffee-title" data-i18n="coffee.title">Café de olla and something sweet</h2>
-            <p class="showcase__text" data-i18n="coffee.text">Coffee simmered with cinnamon and piloncillo, horchata lattes and cold drinks to go with your pan dulce. Stay a while or take it to go.</p>
+            <h2 class="showcase__title" id="coffee-title" data-i18n="coffee.title">Cafecito and something sweet</h2>
+            <p class="showcase__text" data-i18n="coffee.text">Café con leche, our Lolita Chilled iced coffee, Abuelita hot chocolate, champurrado and aguas frescas to go with your pan dulce. Stay a while or take it to go.</p>
             <a class="jump" href="#coffee-menu">
               <span data-i18n="common.seeMenu">See the menu</span>
               <svg aria-hidden="true"><use href="assets/img/sprite.svg#i-arrow-down"/></svg>
@@ -259,6 +269,7 @@
               <svg aria-hidden="true"><use href="assets/img/sprite.svg#i-bag"/></svg>
               <span data-i18n="coffee.orderHint">Order ahead: tap + on any drink and pick it up at the counter.</span>
             </p>
+            <a class="online-link" href="#" data-online-only hidden><svg aria-hidden="true"><use href="assets/img/sprite.svg#i-bag"/></svg><span data-online-label>Order and pay online</span></a>
             <div class="menu" data-menu="coffee"></div>
           </div>
 
@@ -295,7 +306,7 @@
           <header class="showcase showcase--center">
             <p class="label" data-i18n="clothing.label">Clothing</p>
             <h2 class="showcase__title" id="clothing-title" data-i18n="clothing.title">Traditional Mexican clothing</h2>
-            <p class="showcase__text" data-i18n="clothing.text">Embroidered blouses, dresses, huipiles, rebozos and mercado bags for fiestas, folklórico and every day. Come in and try them on.</p>
+            <p class="showcase__text" data-i18n="clothing.text">Rebozos, embroidered blouses and dresses, fajas, men's shirts and mercado bags for fiestas, folklórico and every day. Come in and try them on.</p>
             <div class="also also--inline" data-clothing-also></div>
             <a class="jump" href="#clothing-catalog">
               <span data-i18n="common.seeShop">See the shop</span>
@@ -348,6 +359,10 @@
               <dt><svg aria-hidden="true"><use href="assets/img/sprite.svg#i-clock"/></svg><span data-i18n="visit.hours">Hours</span></dt>
               <dd data-info="hours"><span class="hours__soon">Opening hours coming soon.</span></dd>
             </div>
+            <div class="facts__row" data-info-row="phone">
+              <dt><svg aria-hidden="true"><use href="assets/img/sprite.svg#i-phone"/></svg><span data-i18n="visit.phone">Phone</span></dt>
+              <dd><a data-info-href="tel" data-info="phone" href="tel:+17623848078">(762) 384-8078</a></dd>
+            </div>
             <div class="facts__row">
               <dt><svg aria-hidden="true"><use href="assets/img/sprite.svg#i-mail"/></svg><span data-i18n="visit.email">Email</span></dt>
               <dd><a data-info-href="mailto" data-info="email" href="mailto:freshfromlolita@gmail.com">freshfromlolita@gmail.com</a></dd>
@@ -361,7 +376,11 @@
             </div>
           </dl>
           <div class="visit__actions">
-            <a class="btn btn--primary" data-info-href="directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=1275+Level+Grove+Rd%2C+Ste+153%2C+Cornelia%2C+GA+30531" target="_blank" rel="noopener">
+            <a class="btn btn--primary" data-info-href="tel" href="tel:+17623848078" data-info-row="phone">
+              <svg class="btn__icon" aria-hidden="true"><use href="assets/img/sprite.svg#i-phone"/></svg>
+              <span data-i18n="common.call">Call us</span>
+            </a>
+            <a class="btn btn--ghost" data-info-href="directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=1275+Level+Grove+Rd%2C+Ste+153%2C+Cornelia%2C+GA+30531" target="_blank" rel="noopener">
               <svg class="btn__icon" aria-hidden="true"><use href="assets/img/sprite.svg#i-pin"/></svg>
               <span data-i18n="common.directions">Get directions</span>
             </a>
@@ -394,10 +413,12 @@
         <div>
           <p class="footer__name">Lolita Bakery</p>
           <p class="footer__about" data-i18n="footer.about">Mexican bakery, coffee bar and clothing shop in Cornelia, Georgia. Grandma's recipes, baked fresh every day.</p>
+          <p class="footer__tagline" data-i18n="footer.tagline">Rise to the taste!</p>
         </div>
       </div>
       <div class="footer__col">
         <p class="footer__h" data-i18n="footer.contact">Contact</p>
+        <p data-info-row="phone"><a data-info-href="tel" data-info="phone" href="tel:+17623848078">(762) 384-8078</a></p>
         <p><a data-info-href="mailto" data-info="email" href="mailto:freshfromlolita@gmail.com">freshfromlolita@gmail.com</a></p>
         <p><a data-info-href="directions" data-info="addressLines" href="https://www.google.com/maps/dir/?api=1&amp;destination=1275+Level+Grove+Rd%2C+Ste+153%2C+Cornelia%2C+GA+30531" target="_blank" rel="noopener"><span>1275 Level Grove Rd, Ste 153</span><br><span>Cornelia, GA 30531</span></a></p>
       </div>
@@ -434,14 +455,14 @@
   <dialog class="sheet" data-preorder-dialog aria-labelledby="po-title">
     <div class="sheet__inner">
       <div class="sheet__head">
-        <h2 class="sheet__title" id="po-title" data-i18n="cart.title">Your order for pickup</h2>
+        <h2 class="sheet__title" id="po-title" data-i18n="cart.title">Your order</h2>
         <button type="button" class="icon-btn" aria-label="Close" data-preorder-close data-i18n-attr="aria-label:cart.close">
           <svg aria-hidden="true"><use href="assets/img/sprite.svg#i-close"/></svg>
         </button>
       </div>
 
       <form class="po" data-preorder-form novalidate>
-        <p class="po__intro"><span data-i18n="cart.intro">Pick everything up at the shop and pay there. Choose your pickup day and leave your details: your email app opens with the order ready to send, and we reply to confirm.</span> <strong data-lead-time data-i18n="cart.leadTime">Bakery orders need at least one day's notice.</strong></p>
+        <p class="po__intro"><span data-i18n="cart.intro">Choose pickup or delivery and a day, and leave a phone number or email. Your email app opens with the order ready to send, and we reply to confirm. You pay when you pick up or when we deliver.</span> <strong data-lead-time>Bakery orders need at least one day's notice.</strong></p>
 
         <fieldset class="po__items">
           <legend class="po__legend">
@@ -455,14 +476,29 @@
           <p class="po__error" data-error-for="items" role="alert"></p>
         </fieldset>
 
+        <fieldset class="po__fulfill" data-fulfill-group>
+          <legend class="po__legend"><span data-i18n="cart.fulfill">How do you want it?</span></legend>
+          <div class="seg">
+            <label class="seg__opt"><input type="radio" name="fulfill" value="pickup" checked><span><svg aria-hidden="true"><use href="assets/img/sprite.svg#i-store"/></svg><span data-i18n="cart.pickup">Pickup</span></span></label>
+            <label class="seg__opt"><input type="radio" name="fulfill" value="delivery"><span><svg aria-hidden="true"><use href="assets/img/sprite.svg#i-truck"/></svg><span data-i18n="cart.delivery">Delivery</span></span></label>
+          </div>
+          <p class="po__fine" data-delivery-only data-delivery-info hidden>Delivery fee depends on the distance. We tell you the fee when we confirm your order.</p>
+        </fieldset>
+
+        <div class="field" data-delivery-only hidden>
+          <label for="po-address" data-i18n="cart.address">Delivery address</label>
+          <textarea id="po-address" name="address" rows="2" autocomplete="street-address" placeholder="Street, city and ZIP" data-i18n-attr="placeholder:cart.addressHint"></textarea>
+          <p class="po__error" data-error-for="address" role="alert"></p>
+        </div>
+
         <div class="po__row">
           <div class="field">
-            <label for="po-date" data-i18n="cart.date">Pickup day</label>
+            <label for="po-date" data-label-date>Pickup day</label>
             <input id="po-date" name="date" type="date" required>
             <p class="po__error" data-error-for="date" role="alert"></p>
           </div>
           <div class="field">
-            <label for="po-time" data-i18n="cart.time">Pickup time</label>
+            <label for="po-time" data-label-time>Pickup time</label>
             <input id="po-time" name="time" type="time" step="900" required>
             <p class="po__error" data-error-for="time" role="alert"></p>
           </div>
@@ -475,18 +511,19 @@
         <div class="po__row">
           <div class="field">
             <label for="po-phone" data-i18n="cart.phone">Phone</label>
-            <input id="po-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+            <input id="po-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="po-contact-hint">
             <p class="po__error" data-error-for="phone" role="alert"></p>
           </div>
           <div class="field">
-            <label for="po-email" data-i18n="cart.email">Email (optional)</label>
-            <input id="po-email" name="email" type="email" autocomplete="email">
+            <label for="po-email" data-i18n="cart.email">Email</label>
+            <input id="po-email" name="email" type="email" autocomplete="email" aria-describedby="po-contact-hint">
             <p class="po__error" data-error-for="email" role="alert"></p>
           </div>
         </div>
+        <p class="po__fine po__hint" id="po-contact-hint" data-i18n="cart.contactHint">Leave a phone number, an email or both. We use it to confirm your order and remind you before it's ready.</p>
         <div class="field">
           <label for="po-notes" data-i18n="cart.notes">Notes (optional)</label>
-          <textarea id="po-notes" name="notes" rows="3" placeholder="Flavors, colors, cake size, a message for the cake…" data-i18n-attr="placeholder:cart.notesHint"></textarea>
+          <textarea id="po-notes" name="notes" rows="3" placeholder="Anything we should know: flavors, a message for the cake, delivery instructions…" data-i18n-attr="placeholder:cart.notesHint"></textarea>
         </div>
 
         <button type="submit" class="btn btn--primary btn--block">
@@ -498,7 +535,7 @@
       <div class="po-done" data-preorder-done hidden>
         <svg class="po-done__art" aria-hidden="true"><use href="assets/img/sprite.svg#floral-sprig"/></svg>
         <h3 class="po-done__title" data-i18n="cart.doneTitle" tabindex="-1">Last step: press send in your email</h3>
-        <p data-i18n="cart.doneText">Your email app opened with the order written for you. Press send there and we'll reply to confirm your pickup.</p>
+        <p data-i18n="cart.doneText">Your email app opened with the order written for you. Press send there and we'll reply to confirm your order.</p>
         <pre class="po-done__summary" data-preorder-summary></pre>
         <div class="po-done__actions">
           <a class="btn btn--primary" data-preorder-mailto href="#">
