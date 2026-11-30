@@ -39,7 +39,7 @@
     "maxPerItem": 60,
     "earliestPickup": "06:00",
     "latestPickup": "20:00",
-    "today": { "sheetCsv": "", "requireDate": true },
+    "today": { "sheetCsv": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ37b2TXUFj3RnGOmUzUDNtNIcVKTFtkqO0aesq9J9o4lQcBToOKq7oi-qHAMpkyYJVWUuc_d75D1W9/pub?gid=1324720054&single=true&output=csv", "requireDate": true },
     "delivery": { "enabled": true, "maxMiles": null, "fees": [] },
     "payment": { "mode": "atPickup", "url": "", "label": { "en": "Order and pay online", "es": "Ordena y paga en línea" } }
   }
